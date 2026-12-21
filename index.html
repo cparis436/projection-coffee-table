@@ -320,6 +320,7 @@
   <h2>Change log</h2>
   <p class="lead">Newest first.</p>
   <div class="tablewrap"><table><thead><tr><th>Date</th><th>Change</th></tr></thead><tbody>
+    <tr><td class="num">2026-12-21</td><td>Picture squaring step added. The fold gives a true rectangle only when the light reaches the glass at 90°; each 1° off makes the far edge about 2% longer or shorter than the near edge (0.6 in on the 40 × 36). The allowed tilt and mirror errors could add up to 2°, so the build now ends with a grid-pattern check: shim the mirror deck until the near and far edges match within ⅛ in.</td></tr>
     <tr><td class="num">2026-12-21</td><td>Specs tab added: 11 shop-drawing sheets for a cabinetmaker, recomputed for every size and checked independently (picture re-traced from the cut parts; clearance between every pair of parts). Design changes made while drawing it: the mirror now sits on a ½ in MDF deck on three ribs instead of a solid wedge; the cradle plate is 9.0 in long and its gussets are trapezoids 6 in apart, which keeps them clear of the fans; the fans are at Z 9.5; the access panel laps the opening by 1 in (now cut + 2 × 11 in); the corner blocks stop under the glass cleats; the bottom sits inside the walls. Glass check: fine for leaning, not for sitting or standing.</td></tr>
     <tr><td class="num">2026-12-21</td><td>Gallery added: two concept photos for each size, switched by the size menu. Each tabletop was measured against the spec and redrawn so the picture size and position are exact.</td></tr>
     <tr><td class="num">2026-12-21</td><td>Size options added: 36 × 34, 36 × 24 and 32 × 28 in, each re-solved for a square-cornered picture at 16 in tall. 40 × 36 stays the chosen design. 3 × 2 ft only works with the fold along the length; 28 in wide needs 32 in long.</td></tr>
@@ -424,6 +425,7 @@ function texts(d){
       ['Deck',`½ in MDF, ${n(d.fab.deck.size[0])} × ${n(d.fab.deck.size[1])} in, on three ¾ in Baltic birch ribs ${f2(d.fab.deck.rib.run)} in long, ${f2(d.fab.deck.rib.h_low)} in high at the nose and ${f2(d.fab.deck.rib.h_high)} in at the tail (Specs, detail D3)`],
       ['Fixing','Three neutral-cure silicone dots + two ¼ in stops on the lower edge'],
       ['Trim','0.05 in shim under the high end ≈ 0.3°'],
+      ['Squaring',`Show a grid and compare the near and far picture edges; make them equal within ⅛ in. Far edge longer: shim the high end. Each 0.05 in of shim changes the difference by about ${f2(2 * Math.atan(0.05 / d.fab.deck.rib.run) * 180 / Math.PI * Math.tan(Math.PI / 180) * (d.pic.H / d.D) * d.pic.W)} in`],
       ['Cleaning','Blow off dust; one pass of IPA-wet lens tissue if needed']]),
     topRows: rows([
       ['Glass','Low-iron (Starphire / Optiwhite) tempered, ¼ in, clear both faces, no etch'],
@@ -681,6 +683,11 @@ function wallSet(d){
 const datumB = d => d.layout === 'width'
   ? 'inside face of end wall W3. Standing outside the projector-side wall W1 and facing it, W3 is on your right.'
   : 'inside face of long wall W3. Standing outside the projector-end wall W1 and facing it, W3 is on your left.';
+// Edge-length difference from a 1/16 in shim under one end of the mirror deck.
+// The axis turns by twice the mirror change; each degree off the normal makes
+// the far edge longer than the near edge by K x picture width, with
+// K = tan(1 deg) x (tan(far-edge angle) - tan(near-edge angle)) = tan(1 deg) x picture depth / throw.
+const squareShim = d => { const deg = Math.atan(1 / 16 / d.fab.deck.rib.run) * 180 / Math.PI; return 2 * deg * Math.tan(Math.PI / 180) * (d.pic.H / d.D) * d.pic.W; };
 const angTol = run => (Math.atan(2 / 32 / run) * 180 / Math.PI).toFixed(2);
 
 function sheetGeneral(d){
@@ -709,7 +716,8 @@ function sheetGeneral(d){
   <li>Edge-band the wall tops, the exposed vertical edges and the access panel edges.</li>
   <li>Interior, cradle, deck and ribs: flat black paint (not the mirror). Stray light greys the picture.</li>
   <li>Build and finish the box, then measure the glass opening and order the glass (sheet S-003).</li>
-  <li>Set the cradle and mirror angles with a digital angle gauge zeroed on the bottom panel. Shim, don't re-cut, to correct.</li></ol>
+  <li>Set the cradle and mirror angles with a digital angle gauge zeroed on the bottom panel. Shim, don't re-cut, to correct.</li>
+  <li>Square the picture before fitting the masks: project a full-screen grid and measure the near and far picture edges (the near edge is the one nearest the projector). If the far edge is longer, shim under the deck's high end; if shorter, under its low end. Repeat until the two are equal within 1/8 in (sheet G-002).</li></ol>
   </div></div>
   ${tblock(d, 'G-001', 'General notes', 'NTS')}`;
 }
@@ -726,6 +734,7 @@ function sheetTol(d){
     ['Projector tilt (gauge on the cradle plate)', `${d.t}.0° ± 0.5° target, ± 1° maximum; shim the gussets to correct`, 'Picture position and squareness'],
     ['Rib heights M2 (mirror deck)', `± 1/32" (worst case ±${angTol(F.deck.rib.run)}°; the gauge check below governs)`, 'Mirror angle'],
     ['Mirror angle (gauge on the deck)', `${n(d.beta)}° ± 0.25° target, ± 0.5° maximum; shim under the deck to correct`, 'An error doubles in the picture'],
+    ['Picture squareness (final check, grid pattern)', `Near and far edges equal within 1/8". A 1/16" shim under one end of the deck changes the difference by about ${IN(squareShim(d), 16)}; use card-stock shims (about 0.01") for the last step`, 'The light must reach the glass at 90°. Each 1° off makes one edge about 2% longer than the other, and the tilt and mirror errors above can add up to that'],
     ['Cradle and deck x positions from datum A', '± 1/16"', 'Picture lands on the window'],
     ['Cradle, deck and ribs centred on y', `${IN(d.yc)} ± 1/16" from datum B`, 'Picture centred across the window'],
     ['Openings and holes', '± 1/16"', 'Fit of panel, fans, grommet']])}
