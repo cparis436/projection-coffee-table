@@ -48,6 +48,11 @@
   .pill.cart{color:var(--accent);border-color:rgba(78,161,255,.4)} .pill.buy{color:var(--warn);border-color:rgba(245,185,65,.4)} .pill.quote{color:var(--accent2);border-color:rgba(255,122,69,.4)} .pill.have{color:var(--good);border-color:rgba(62,207,142,.4)}
   .figure{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;overflow:hidden}
   .figure svg{width:100%;height:auto;display:block}
+  .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .gal figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .gal img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .3s}
+  .gal a:hover img{transform:scale(1.02)}
+  .gal figcaption{color:var(--mute);font-size:13px;padding:10px 14px}
   .cap{color:var(--mute);font-size:13px;margin-top:8px}
   .seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;margin-bottom:12px}
   .seg button{background:none;border:0;color:var(--mute);font:inherit;font-size:13px;padding:6px 12px;border-radius:8px;cursor:pointer}
@@ -159,6 +164,14 @@
   <p class="cap" data-k="mdCap"></p>
 </section>
 
+<section class="page" data-title="Gallery" id="gallery">
+  <h2>Gallery</h2>
+  <p class="lead" data-k="gaLead"></p>
+  <div class="gal" id="galGrid"></div>
+  <div class="card hidden" id="galNone"><h4>Photos for this size are on the way</h4><p>Concept photos for this size are being made. Each one is checked against the spec (outline, picture size and position, fan panel) before it goes up.</p></div>
+  <p class="cap">AI-generated concept photos. Each tabletop was measured against the spec and redrawn so the picture size and position are exact for that size.</p>
+</section>
+
 <section class="page" data-title="Optics" id="optics">
   <h2>Optical layout</h2>
   <p class="lead" data-k="opLead"></p>
@@ -262,6 +275,7 @@
   <h2>Change log</h2>
   <p class="lead">Newest first.</p>
   <div class="tablewrap"><table><thead><tr><th>Date</th><th>Change</th></tr></thead><tbody>
+    <tr><td class="num">2026-12-21</td><td>Gallery added: two concept photos for each size, switched by the size menu. Each tabletop was measured against the spec and redrawn so the picture size and position are exact.</td></tr>
     <tr><td class="num">2026-12-21</td><td>Size options added: 36 × 34, 36 × 24 and 32 × 28 in, each re-solved for a square-cornered picture at 16 in tall. 40 × 36 stays the chosen design. 3 × 2 ft only works with the fold along the length; 28 in wide needs 32 in long.</td></tr>
     <tr><td class="num">2026-12-21</td><td>3D concept model added (Tripo AI, scaled to 40 × 36 × 16 in).</td></tr>
     <tr><td class="num">2026-12-21</td><td>M1 measured 48.0 × 30.5 in at 26.5 in → throw 0.552. Same cradle, angles and mirror; picture now 31.25 × 19.85 in (37 in diagonal); window and film resized.</td></tr>
@@ -285,6 +299,13 @@
 
 <script>
 const DESIGNS = [{"id":"40x36","label":"40 \u00d7 36 in","short":"40 \u00d7 36","L":40,"Wd":36,"Ht":16,"layout":"width","note":"Chosen design. Full 1280 \u00d7 800 picture at 37 in.","t":54,"beta":18.0,"a":3.5,"zm":1.0,"D":17.25,"toGlass":13.75,"clear":0.86,"foldOut":36,"crossOut":40,"foldInt":34.5,"crossInt":38.5,"yc":19.25,"lens":[8.33,4.83],"fl":[7.04,3.89],"fh":[10.68,6.54],"bl":[1.63,11.33],"bh":[5.27,13.98],"plug":[0.75,15.19],"axis":[10.39,2.0],"mlo":[9.92,1.85],"mhi":[19.29,4.89],"hb":[10.91,2.17],"ht":[18.2,4.54],"V":[10.39,-1.5],"beamSlope":9.21,"beamW":10.94,"mSlope":10,"mW":14,"wedgeLow":0.73,"wedgeHigh":3.82,"pic":{"W":31.25,"H":19.85,"diag":37,"near":12.85,"far":32.71,"y0":3.63,"y1":34.87},"win":{"W":30.75,"H":19.35,"x0":13.1,"x1":32.46,"y0":3.88,"y1":34.62},"film":[31.7,20.4],"glass":[38.38,34.38],"glassLb":30,"glassCost":[150,275],"band":13.1,"backRaise":7.44,"plugGap":0.56,"topGap":1.77,"projX":[1.63,10.68],"projY":[13.15,25.35],"hdmi":[2,10],"power":[30.0,37.0],"cut":24,"cutY":[7.25,31.25],"fans":[13.25,25.25],"plySheets":2,"cleatFt":12,"maskFt":6},{"id":"36x34","label":"36 \u00d7 34 in","short":"36 \u00d7 34","L":36,"Wd":34,"Ht":16,"layout":"width","note":"3 ft long; same layout, mirror and projector raised to shorten the throw.","t":46,"beta":22.0,"a":2.8,"zm":2.5,"D":15.05,"toGlass":12.25,"clear":0.83,"foldOut":34,"crossOut":36,"foldInt":32.5,"crossInt":34.5,"yc":17.25,"lens":[9.43,5.51],"fl":[8.28,4.4],"fh":[11.51,7.53],"bl":[1.89,11.02],"bh":[5.12,14.15],"plug":[0.84,15.23],"axis":[11.37,3.5],"mlo":[10.91,3.31],"mhi":[19.43,6.75],"hb":[11.8,3.67],"ht":[18.96,6.57],"V":[11.37,0.7],"beamSlope":9.18,"beamW":10.63,"mSlope":10,"mW":14,"wedgeLow":2.19,"wedgeHigh":5.94,"pic":{"W":27.26,"H":17.32,"diag":32,"near":13.52,"far":30.84,"y0":3.62,"y1":30.88},"win":{"W":26.76,"H":16.82,"x0":13.77,"x1":30.59,"y0":3.87,"y1":30.63},"film":[27.71,17.87],"glass":[34.38,32.38],"glassLb":25,"glassCost":[125,230],"band":13.77,"backRaise":6.62,"plugGap":0.52,"topGap":1.6,"projX":[1.89,11.51],"projY":[11.15,23.35],"hdmi":[2,10],"power":[26.0,33.0],"cut":24,"cutY":[5.25,29.25],"fans":[11.25,23.25],"plySheets":2,"cleatFt":11,"maskFt":6},{"id":"36x24","label":"36 \u00d7 24 in","short":"36 \u00d7 24","L":36,"Wd":24,"Ht":16,"layout":"length","note":"3 \u00d7 2 ft. Only works with the fold along the length: projector at one end, picture across the table.","t":28,"beta":31.0,"a":1.6,"zm":5.5,"D":10.85,"toGlass":9.25,"clear":0.75,"foldOut":36,"crossOut":24,"foldInt":34.5,"crossInt":22.5,"yc":11.25,"lens":[14.74,7.25],"fl":[13.99,5.84],"fh":[16.1,9.81],"bl":[5.87,10.16],"bh":[7.98,14.13],"plug":[4.54,14.84],"axis":[16.15,6.5],"mlo":[15.73,6.24],"mhi":[25.88,12.34],"hb":[16.4,6.65],"ht":[25.45,12.08],"V":[16.15,4.9],"beamSlope":11.84,"beamW":13.01,"mSlope":13,"mW":16,"wedgeLow":5.12,"wedgeHigh":11.82,"pic":{"W":19.65,"H":12.49,"diag":23,"near":17.7,"far":30.19,"y0":1.42,"y1":21.08},"win":{"W":19.15,"H":11.99,"x0":17.95,"x1":29.94,"y0":1.67,"y1":20.83},"film":[20.1,13.04],"glass":[34.38,22.38],"glassLb":17,"glassCost":[90,160],"band":17.95,"backRaise":4.32,"plugGap":0.91,"topGap":1.62,"projX":[5.87,16.1],"projY":[5.15,17.35],"hdmi":[2,4.4],"power":[19.6,21.0],"cut":18.0,"cutY":[2.25,20.25],"fans":[5.25,17.25],"plySheets":2,"cleatFt":10,"maskFt":5},{"id":"32x28","label":"32 \u00d7 28 in","short":"32 \u00d7 28","L":32,"Wd":28,"Ht":16,"layout":"length","note":"28 in short side. The fold needs 31.6 in, so 32 in long; 36 in long only adds black glass.","t":36,"beta":27.0,"a":2.0,"zm":4.0,"D":12.75,"toGlass":10.75,"clear":0.7,"foldOut":32,"crossOut":28,"foldInt":30.5,"crossInt":26.5,"yc":13.25,"lens":[10.56,6.18],"fl":[9.62,4.88],"fh":[12.26,8.52],"bl":[2.17,10.29],"bh":[4.82,13.93],"plug":[0.96,14.81],"axis":[12.17,5.0],"mlo":[11.73,4.77],"mhi":[20.21,9.09],"hb":[12.48,5.16],"ht":[19.76,8.87],"V":[12.17,3.0],"beamSlope":9.52,"beamW":10.63,"mSlope":11,"mW":14,"wedgeLow":3.65,"wedgeHigh":8.64,"pic":{"W":23.09,"H":14.67,"diag":27,"near":13.99,"far":28.67,"y0":1.7,"y1":24.8},"win":{"W":22.59,"H":14.17,"x0":14.24,"x1":28.42,"y0":1.95,"y1":24.55},"film":[23.54,15.22],"glass":[30.38,26.38],"glassLb":18,"glassCost":[90,165],"band":14.24,"backRaise":5.41,"plugGap":0.94,"topGap":1.82,"projX":[2.17,12.26],"projY":[7.15,19.35],"hdmi":[2,6.4],"power":[21.6,25.0],"cut":22.0,"cutY":[2.25,24.25],"fans":[7.25,19.25],"plySheets":2,"cleatFt":10,"maskFt":5}];
+// Gallery photos per size. List a photo here only after it has passed review against the spec.
+const GALLERY = {
+  '40x36': [['gallery/40x36-room.jpg', 'Living room, from the projector side'], ['gallery/40x36-studio.jpg', 'Studio, front-left corner']],
+  '36x34': [['gallery/36x34-room.jpg', 'Living room, from the projector side'], ['gallery/36x34-studio.jpg', 'Studio, front-left corner']],
+  '36x24': [['gallery/36x24-room.jpg', 'Living room, from the sofa side'], ['gallery/36x24-studio.jpg', 'Studio, from the projector end']],
+  '32x28': [['gallery/32x28-room.jpg', 'Living room, from the sofa side'], ['gallery/32x28-studio.jpg', 'Studio, from the projector end']]
+};
 const $ = s => document.querySelector(s), NS = 'http://www.w3.org/2000/svg';
 const n = v => String(+(+v).toFixed(2)), f2 = v => (+v).toFixed(2), f1 = v => (+v).toFixed(1);
 const pages = [...document.querySelectorAll('section.page')];
@@ -332,6 +353,7 @@ function texts(d){
     hw2h: `2 · Mirror at ${n(d.beta)}°`,
     hw3: `The beam fans away from the projector, so the projector never sits under the picture. It hides under a ${n(d.band)} in black band${wide ? '' : ' at one end'}.`,
     ovLayout: wide ? '' : `<b>Picture turned 90°.</b> At ${d.Wd} in wide the fold only fits running along the length, so the picture's long side runs across the table. From the sofa (long side) it looks portrait: rotate the picture 90° in the source device, or watch from an end.`,
+    gaLead: `Concept photos of the ${d.L} × ${d.Wd} × 16 in table with its ${n(W)} × ${n(H)} in picture${wide ? '' : ', turned 90° so it reads from the projector end'}. Change the size at the top right to see the others.`,
     mdLead: wide ? `Drag to turn it, scroll or pinch to zoom. Scaled to this size: ${d.L} × ${d.Wd} × 16 in.` : `The 3D model is of the across-the-width layout, so it can't show this option.`,
     mdNone: `In this ${d.short} in option the projector sits at one end and the picture's long side runs across the table. Use the Plan and Optics pages for its layout, or switch to a 40 × 36 or 36 × 34 size to see the model.`,
     mdCap: wide ? `Concept model only: made with Tripo AI from an exact-scale blockout rendered into a photo${def ? '' : ', then stretched to this size, so the picture area is not to scale'}. ${def ? 'Size and layout match the spec; the picture is about 2 in deeper than the real 19.85 in. ' : ''}<a href="table.glb" download>Download GLB</a> (9.8 MB, metres, Y up, 40 × 36 × 16 in).` : '',
@@ -585,6 +607,11 @@ function closeMenu(){ menu.classList.remove('open'); burger.setAttribute('aria-e
 burger.onclick = e => { e.stopPropagation(); const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', String(o)); };
 document.addEventListener('click', e => { if (!menu.contains(e.target) && e.target !== burger) closeMenu(); });
 
+function drawGallery(d){
+  const g = GALLERY[d.id] || [], grid = $('#galGrid');
+  grid.innerHTML = g.map(([src, cap]) => `<figure><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${d.short} in table: ${cap}" loading="lazy"></a><figcaption>${cap}</figcaption></figure>`).join('');
+  grid.classList.toggle('hidden', !g.length); $('#galNone').classList.toggle('hidden', !!g.length);
+}
 function setSize(id, quiet){
   D = DESIGNS.find(x => x.id === id) || DESIGNS[0];
   const T = texts(D);
@@ -592,7 +619,7 @@ function setSize(id, quiet){
   sel.value = D.id;
   [...$('#menuList').children].forEach(b => b.classList.toggle('on', b.dataset.id === D.id));
   [...$('#cmpBody').children].forEach(r => r.classList.toggle('sel', r.dataset.id === D.id));
-  drawSide(D); drawPlan(D); drawBom(); drawTests(D);
+  drawSide(D); drawPlan(D); drawBom(); drawTests(D); drawGallery(D);
   tilt.value = D.t; upd();
   const wide = D.layout === 'width', mv = $('#mv');
   $('#mvWrap').classList.toggle('hidden', !wide); $('#mvNone').classList.toggle('hidden', wide);
