@@ -73,6 +73,31 @@
   @media (max-width:640px){ main{padding:20px 16px 60px} .kpi{min-width:44%} }
 </style>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4/dist/model-viewer.min.js"></script>
+<style>
+  .navwrap{display:flex!important;align-items:center;gap:10px;overflow:visible!important}
+  .tablist{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+  .tablist::-webkit-scrollbar{display:none}
+  .sizer{position:relative;flex:none;display:flex;align-items:center;gap:8px}
+  .sizer label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);}
+  .sizer select{appearance:none;-webkit-appearance:none;background:rgba(18,22,27,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2394a1b0'/%3E%3C/svg%3E") no-repeat right 12px center;backdrop-filter:blur(8px);color:var(--ink);border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;padding:7px 32px 7px 12px;cursor:pointer}
+  .sizer select:hover,.burger:hover{border-color:var(--accent)}
+  .burger{display:none;width:40px;height:40px;border-radius:12px;background:rgba(18,22,27,.92);backdrop-filter:blur(8px);border:1px solid var(--line);cursor:pointer;padding:0;align-items:center;justify-content:center}
+  .burger span,.burger span::before,.burger span::after{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;position:relative;content:""}
+  .burger span::before{position:absolute;top:-6px} .burger span::after{position:absolute;top:6px}
+  .menu{display:none;position:absolute;top:48px;right:0;z-index:40;width:min(320px,calc(100vw - 28px));background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+  .menu.open{display:block}
+  .menu h5{margin:6px 10px 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:550}
+  .menu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:inherit;padding:10px 12px;border-radius:10px;cursor:pointer}
+  .menu button small{display:block;color:var(--mute);font-size:12px}
+  .menu button.on{background:var(--panel2);box-shadow:inset 3px 0 0 var(--accent)}
+  .chip{display:inline-block;margin-top:10px;font-size:13px;padding:4px 11px;border-radius:99px;background:rgba(245,185,65,.14);border:1px solid rgba(245,185,65,.45);color:var(--warn)}
+  .chip.def{background:rgba(62,207,142,.12);border-color:rgba(62,207,142,.4);color:var(--good)}
+  .cmp td.on{color:var(--ink);font-weight:600} .cmp tr.sel td{background:rgba(78,161,255,.10)}
+  .cmp tr{cursor:pointer}
+  .hidden{display:none!important}
+  @media (max-width:1240px){ .sizer label{display:none} }
+  @media (max-width:640px){ .sizer select{display:none} .burger{display:flex} }
+</style>
 </head>
 <body>
 
@@ -82,68 +107,81 @@
     <div class="eyebrow">DIY build · living design spec · updated 2026-12-21</div>
     <h1>Rear-Projection<br>Coffee Table</h1>
     <div class="kpis">
-      <div class="kpi"><b>40 × 36 × 16 in</b><span>Table, L × W × H</span></div>
-      <div class="kpi"><b>37 in</b><span>Picture diagonal, 16:10</span></div>
-      <div class="kpi"><b>54° / 18°</b><span>Projector tilt / mirror</span></div>
+      <div class="kpi"><b data-k="kSize"></b><span>Table, L × W × H</span></div>
+      <div class="kpi"><b data-k="kDiag"></b><span>Picture diagonal, 16:10</span></div>
+      <div class="kpi"><b data-k="kAng"></b><span>Projector tilt / mirror</span></div>
       <div class="kpi"><b>4000 lm</b><span>ViewSonic PS502W</span></div>
     </div>
+    <div data-k="chip"></div>
   </div>
 </header>
 
-<nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs" role="tablist"></div></nav>
+<nav class="tabs" aria-label="Sections"><div class="wrap navwrap"><div class="tablist" id="tabs" role="tablist"></div>
+  <div class="sizer">
+  <label for="sizeSel">Table size</label>
+  <select id="sizeSel" aria-label="Table size"></select>
+  <button class="burger" id="burger" aria-label="Choose table size" aria-expanded="false"><span></span></button>
+  <div class="menu" id="menu" role="menu"><h5>Table size</h5><div id="menuList"></div></div>
+</div>
+</div></nav>
 
 <main id="main">
 
 <section class="page" data-title="Overview" id="overview">
   <h2>Overview</h2>
-  <p class="lead">A closed walnut box with a black glass top. Inside, a short-throw projector tipped 54° nose-down bounces off one first-surface mirror set at 18°, putting a true-rectangle 31.25 × 19.85 in picture onto dark grey film under the glass. It reads in a lit room.</p>
+  <p class="lead" data-k="ovLead"></p>
   <div class="grid g3">
     <div class="card"><h4>Phase</h4><div class="big">Proof of concept</div><p>Projector and test parts in the cart. Nothing for the final build is bought yet.</p></div>
-    <div class="card"><h4>Picture</h4><div class="big">31.25 × 19.85 in</div><p>Full 1280 × 800 panel, no keystone, no digital zoom.</p></div>
-    <div class="card"><h4>Throw</h4><div class="big">17.25 in</div><p>3.50 lens → mirror + 13.75 mirror → glass, along the lens axis.</p></div>
+    <div class="card"><h4>Picture</h4><div class="big" data-k="ovPic"></div><p>Full 1280 × 800 panel, no keystone, no digital zoom.</p></div>
+    <div class="card"><h4>Throw</h4><div class="big" data-k="ovThrow"></div><p data-k="ovThrowP"></p></div>
   </div>
   <h3>How it works</h3>
   <div class="grid g2">
-    <div class="card"><h4>1 · Projector, tipped 54°</h4><p>Sits in a plywood cradle on the projector side of the table, lens 3.5 in from the mirror.</p></div>
-    <div class="card"><h4>2 · Mirror at 18°</h4><p>Rule: mirror = 45° − tilt ÷ 2. The reflected lens axis runs straight up, so the picture is square-cornered.</p></div>
-    <div class="card"><h4>3 · Picture lands past the mirror</h4><p>The beam fans away from the projector, so the projector never sits under the picture. It hides under a 13 in black band.</p></div>
+    <div class="card"><h4 data-k="hw1h"></h4><p data-k="hw1"></p></div>
+    <div class="card"><h4 data-k="hw2h"></h4><p>Rule: mirror = 45° − tilt ÷ 2. The reflected lens axis runs straight up, so the picture is square-cornered.</p></div>
+    <div class="card"><h4>3 · Picture lands past the mirror</h4><p data-k="hw3"></p></div>
     <div class="card"><h4>4 · Film under glass</h4><p>Dark grey rear-projection film on the underside of ¼ in low-iron tempered glass, black vinyl mask around it.</p></div>
   </div>
+  <div class="callout warn" data-k="ovLayout"></div>
+  <h3>Size options</h3>
+  <p class="lead" style="margin-bottom:10px">All 16 in tall, full 1280 × 800 picture, no zoom or keystone. Click a row, or use the size menu at the top right; the whole spec follows.</p>
+  <div class="tablewrap"><table class="cmp"><thead><tr><th>Table L × W</th><th>Picture</th><th>Diagonal</th><th>Tilt / mirror</th><th>Fold runs</th><th>Mirror</th><th>Notes</th></tr></thead><tbody id="cmpBody"></tbody></table></div>
   <div class="callout"><b>Status of numbers.</b> Throw ratio is measured (0.552, test M1). The image offset (12.4% of picture height above the lens axis) is still ViewSonic's published figure until the edge heights are measured.</div>
 </section>
 
 <section class="page" data-title="3D model" id="model">
   <h2>3D model</h2>
-  <p class="lead">Drag to turn it, scroll or pinch to zoom. Scaled to the real table: 40 × 36 × 16 in.</p>
-  <div class="figure" style="padding:0">
-    <model-viewer src="table.glb" alt="3D model of the rear-projection coffee table" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="2500" rotation-per-second="18deg" camera-orbit="35deg 62deg auto" shadow-intensity="0.8" exposure="1.05" environment-image="neutral" ar style="width:100%;height:62vh;min-height:380px;background:radial-gradient(circle at 50% 40%,#1d232b,#0b0d10);--poster-color:transparent"></model-viewer>
+  <p class="lead" data-k="mdLead"></p>
+  <div class="figure" style="padding:0" id="mvWrap">
+    <model-viewer id="mv" src="table.glb" alt="3D model of the rear-projection coffee table" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="2500" rotation-per-second="18deg" camera-orbit="35deg 62deg auto" shadow-intensity="0.8" exposure="1.05" environment-image="neutral" ar style="width:100%;height:62vh;min-height:380px;background:radial-gradient(circle at 50% 40%,#1d232b,#0b0d10);--poster-color:transparent"></model-viewer>
   </div>
-  <p class="cap">Concept model only: made with Tripo AI from an exact-scale blockout rendered into a photo. Size and layout match the spec; the picture is about 2 in deeper than the real 19.85 in. <a href="table.glb" download>Download GLB</a> (9.8 MB, metres, Y up).</p>
+  <div class="card hidden" id="mvNone"><h4>No 3D model for this layout yet</h4><p data-k="mdNone"></p></div>
+  <p class="cap" data-k="mdCap"></p>
 </section>
 
 <section class="page" data-title="Optics" id="optics">
   <h2>Optical layout</h2>
-  <p class="lead">Side section across the 36 in width, to scale. Hover a row in the table, or a point in the drawing, to see where it is.</p>
+  <p class="lead" data-k="opLead"></p>
   <div class="seg" id="beamToggle"><button class="on" data-v="beam">Beam</button><button data-v="axis">Lens axis</button><button data-v="clean">Parts only</button></div>
   <div class="figure"><svg id="side" viewBox="0 0 760 440" role="img" aria-label="Side section of the table"></svg>
-    <div class="cap">X runs across the table from the projector-side inner wall; Z is height above the room floor. Interior floor Z 1.00, glass underside Z 15.75.</div></div>
+    <div class="cap" data-k="opCap"></div></div>
   <h3>Key points</h3>
   <div class="tablewrap"><table id="pts"><thead><tr><th>Point</th><th>X (in)</th><th>Z (in)</th><th>Notes</th></tr></thead><tbody></tbody></table></div>
   <h3>Fold rule explorer</h3>
-  <p class="lead" style="margin-bottom:6px">For a square-cornered picture, the mirror angle follows the projector tilt. Drag to see the pairing (the build uses 54° / 18°; your POC rig uses 30° / 30°).</p>
+  <p class="lead" style="margin-bottom:6px" data-k="opRule"></p>
   <div class="slider"><input type="range" id="tilt" min="20" max="70" value="54"><span class="readout" id="tiltOut"></span></div>
   <div class="callout warn">A mirror angle error shows up doubled in the picture. Hold the mirror to ±0.5° and the projector tilt to ±1°; use vertical keystone (±19°) only as a last resort.</div>
 </section>
 
 <section class="page" data-title="Plan" id="plan">
   <h2>Plan view</h2>
-  <p class="lead">From above with the glass removed. Everything that isn't picture sits in the 13 in band on the projector side. Hover any part.</p>
+  <p class="lead" data-k="plLead"></p>
   <div class="figure"><svg id="planSvg" viewBox="0 0 760 700" role="img" aria-label="Plan view of the table"></svg></div>
 </section>
 
 <section class="page" data-title="Projector" id="projector">
   <h2>Projector &amp; cradle</h2>
-  <p class="lead">ViewSonic PS502W, held at 54° in a plywood cradle. Keystone 0, digital zoom 0. Start in <b>Front Table</b> mode: the mirror flip and viewing through the film cancel out. Text backward → Rear Table. Upside down for the main seat → the matching Ceiling mode.</p>
+  <p class="lead" data-k="prLead"></p>
   <div class="grid g2">
     <div class="tablewrap"><table><tbody>
       <tr><th>Size W × D × H</th><td>12.2 × 9.21 × 4.5 in (309 × 234 × 115 mm)</td></tr>
@@ -158,63 +196,27 @@
       <tr><th>Lamp life</th><td>4,000 h normal · 12,000 h SuperEco</td></tr>
     </tbody></table></div>
     <div class="card"><h4>Cradle</h4>
-      <ul class="clean" style="color:var(--mute);font-size:14px">
-        <li><b style="color:var(--ink)">Base plate</b> ¾ in Baltic birch, 13.0 × 9.5 in, at 54.0°.</li>
-        <li><b style="color:var(--ink)">Front lip</b> ¾ × 1½ in, catches the bottom-front edge at X 7.04, Z 3.89.</li>
-        <li><b style="color:var(--ink)">Gussets</b> two 54° triangles screwed to the bottom panel.</li>
-        <li><b style="color:var(--ink)">Strap</b> 1 in hook-and-loop; lifts out without tools for lamp changes.</li>
-        <li><b style="color:var(--ink)">Clearance</b> 3.9 in around intake and exhaust vents.</li>
-        <li><b style="color:var(--ink)">Cables</b> right-angle HDMI and C13: the back panel faces up with 0.56 in to the glass.</li>
-      </ul></div>
+      <ul class="clean" style="color:var(--mute);font-size:14px" data-k="prCradle"></ul></div>
   </div>
 </section>
 
 <section class="page" data-title="Mirror" id="mirror">
   <h2>Mirror &amp; wedge</h2>
-  <p class="lead">A 10 × 14 in first-surface mirror on an 18° plywood wedge. A back-silvered mirror would reflect twice and leave a faint double image.</p>
-  <div class="tablewrap"><table><tbody>
-    <tr><th>Type</th><td>First-surface, enhanced aluminium, protected overcoat</td></tr>
-    <tr><th>Size</th><td>10.0 in along the slope × 14.0 in wide. Beam needs 9.2 × 10.9 in plus margins</td></tr>
-    <tr><th>Substrate</th><td>3 mm float glass, 4–6 waves/in or flatter</td></tr>
-    <tr><th>Angle</th><td>18.0° ±0.5° from horizontal, face up toward the projector</td></tr>
-    <tr><th>Position</th><td>Lower edge X 9.92, Z 1.85 · axis lands X 10.39, Z 2.00 · upper edge X 19.29, Z 4.89</td></tr>
-    <tr><th>Wedge</th><td>Glued-up ¾ in Baltic birch, 14.5 × 10.0 in, 0.73 in thick at the low end, 3.82 in at the high end</td></tr>
-    <tr><th>Fixing</th><td>Three neutral-cure silicone dots + two ¼ in stops on the lower edge</td></tr>
-    <tr><th>Trim</th><td>0.05 in shim under the high end ≈ 0.3°</td></tr>
-    <tr><th>Cleaning</th><td>Blow off dust; one pass of IPA-wet lens tissue if needed</td></tr>
-  </tbody></table></div>
+  <p class="lead" data-k="miLead"></p>
+  <div class="tablewrap"><table><tbody data-k="miRows"></tbody></table></div>
 </section>
 
 <section class="page" data-title="Top" id="top">
   <h2>Glass, film &amp; mask</h2>
   <p class="lead">One sheet of ¼ in low-iron tempered glass, set flush into the walls. Film over the picture window, matte black vinyl everywhere else.</p>
-  <div class="tablewrap"><table><tbody>
-    <tr><th>Glass</th><td>Low-iron (Starphire / Optiwhite) tempered, ¼ in, clear both faces, no etch</td></tr>
-    <tr><th>Glass size</th><td class="num">38.375 × 34.375 in</td></tr>
-    <tr><th>Edges</th><td>Flat polish, ⅛ in eased corners (hidden in the walls)</td></tr>
-    <tr><th>Weight</th><td>≈ 30 lb</td></tr>
-    <tr><th>Support</th><td>¾ × ¾ in hardwood cleats, tops at Z 15.69, ¹⁄₁₆ in clear bumpers every 8 in</td></tr>
-    <tr><th>Film</th><td>Dark grey rear-projection film (≈54% transmission, 95% haze), applied wet</td></tr>
-    <tr><th>Film size</th><td class="num">31.7 × 20.4 in</td></tr>
-    <tr><th>Window</th><td class="num">30.75 × 19.35 in at X 13.10–32.46, Y 3.88–34.62</td></tr>
-    <tr><th>Mask</th><td>Matte black opaque vinyl outside the window, applied before the film</td></tr>
-  </tbody></table></div>
+  <div class="tablewrap"><table><tbody data-k="topRows"></tbody></table></div>
   <div class="callout">The picture overlaps the window by 0.25 in on every side, hiding small alignment errors under the mask.</div>
 </section>
 
 <section class="page" data-title="Structure" id="structure">
   <h2>Table structure</h2>
-  <p class="lead">A closed ¾ in Baltic birch box on ¼ in glides. A removable panel in the projector-side wall gives access and carries the exhaust fans.</p>
-  <div class="tablewrap"><table><thead><tr><th>Part</th><th>Qty</th><th>Size (in)</th><th>Position / notes</th></tr></thead><tbody>
-    <tr><td>Long wall, projector side</td><td>1</td><td class="num">40.0 × 15.75 × ¾</td><td>24.0 × 9.0 access cut-out at Y 7.25–31.25, Z 3.5–12.5</td></tr>
-    <tr><td>Long wall, far side</td><td>1</td><td class="num">40.0 × 15.75 × ¾</td><td>Two 120 mm filtered intakes, low</td></tr>
-    <tr><td>End walls</td><td>2</td><td class="num">34.5 × 15.75 × ¾</td><td>Between the long walls</td></tr>
-    <tr><td>Bottom panel</td><td>1</td><td class="num">38.5 × 34.5 × ¾</td><td>Z 0.25–1.00, interior floor at Z 1.00</td></tr>
-    <tr><td>Glass cleats</td><td>2 + 2</td><td class="num">38.5 / 33.0 × ¾ × ¾</td><td>Hardwood, tops at Z 15.69</td></tr>
-    <tr><td>Access panel</td><td>1</td><td class="num">25.5 × 10.5 × ¾</td><td>6 × ¼-20 threaded inserts; carries the fans</td></tr>
-    <tr><td>Corner blocks</td><td>4</td><td class="num">1½ × 1½ × 14.0</td><td>Inside vertical corners, Z 1.0–15.0</td></tr>
-    <tr><td>Glides</td><td>4</td><td class="num">¼ high, 1 dia</td><td>Under the corners</td></tr>
-  </tbody></table></div>
+  <p class="lead" data-k="stLead"></p>
+  <div class="tablewrap"><table><thead><tr><th>Part</th><th>Qty</th><th>Size (in)</th><th>Position / notes</th></tr></thead><tbody data-k="stRows"></tbody></table></div>
   <div class="grid g2" style="margin-top:16px">
     <div class="card"><h4>Joinery</h4><p>Glued butt joints, 1¼ in screws at 6 in, corner blocks. The bottom is glued and screwed up into all four walls. Diagonals equal within ⅛ in.</p></div>
     <div class="card"><h4>Finish</h4><p>Flat black interior (except the mirror) to stop stray light greying the picture. Exterior veneer, stain or paint; edge-band all ply edges.</p></div>
@@ -226,16 +228,16 @@
   <p class="lead">Two 120 mm fans pull about 70 CFM, keeping the inside roughly 7 °C above the room against the projector's 295 W.</p>
   <div class="slider"><label for="cfm" style="color:var(--mute)">Total fan airflow</label><input type="range" id="cfm" min="30" max="120" value="70"><span class="readout" id="cfmOut"></span></div>
   <div class="grid g2">
-    <div class="card"><h4>Airflow</h4><p>Cool air enters low through filtered intakes on the far wall, passes over the mirror, and exits through the fans high on the projector-side wall. Clean the filters monthly: they keep dust off the mirror.</p></div>
+    <div class="card"><h4>Airflow</h4><p data-k="thAir"></p></div>
     <div class="card"><h4>Fans</h4><p>2 × 120 mm, ≥ 50 CFM each at full speed, run at 60–70%. 12 V PWM controller or USB pair, always powered when plugged in, so lamp cool-down is never cut.</p></div>
-    <div class="card"><h4>Power</h4><p>Surge strip on the bottom panel at X 1–6, Y 30–37. One mains cord out through a 2 in grommet. About 320 W total.</p></div>
-    <div class="card"><h4>Signal</h4><p>Streaming stick or mini PC on HDMI 1 at X 1–6, Y 2–10. IR repeater eye on an end wall so the remote works.</p></div>
+    <div class="card"><h4>Power</h4><p data-k="thPow"></p></div>
+    <div class="card"><h4>Signal</h4><p data-k="thSig"></p></div>
   </div>
 </section>
 
 <section class="page" data-title="Materials" id="materials">
   <h2>Bill of materials</h2>
-  <p class="lead">Filter by phase or status. The glass and mirror are custom cuts to be quoted.</p>
+  <p class="lead">Filter by phase or status. The glass and mirror are custom cuts to be quoted; their sizes follow the table size you pick.</p>
   <div class="seg" id="bomFilter"><button class="on" data-v="all">All</button><button data-v="POC">Proof of concept</button><button data-v="Final">Final build</button><button data-v="open">Not bought yet</button></div>
   <div class="tablewrap"><table id="bomT"><thead><tr><th>Item</th><th>Spec</th><th>Qty</th><th>Source</th><th>Price</th><th>Status</th></tr></thead><tbody></tbody></table></div>
   <p class="cap" id="bomSum"></p>
@@ -245,13 +247,7 @@
   <h2>Proof-of-concept tests</h2>
   <p class="lead">Measure what the geometry depends on, then prove fold, screen and heat before cutting anything. Tick items as you go; ticks are saved in this browser.</p>
   <h3>Measurements</h3>
-  <div class="tablewrap"><table><thead><tr><th>ID</th><th>What</th><th>Expected</th><th>Measured</th></tr></thead><tbody>
-    <tr><td>M1</td><td>Image at 26.5 in throw: width, height, edge heights above lens</td><td>50.9 wide; bottom 3.9, top 35.7 above lens</td><td><b>48.0 × 30.5</b> (throw 0.552). Edge heights pending</td></tr>
-    <tr><td>M2</td><td>Lens centre height above the projector's bottom face</td><td>1.6 (assumed)</td><td>—</td></tr>
-    <tr><td>M3</td><td>Lens side offset from the left side</td><td>6.1 if centred</td><td>—</td></tr>
-    <tr><td>M4</td><td>Vents, IR eye, rear panel layout</td><td>From manual</td><td>—</td></tr>
-    <tr><td>M5</td><td>Focus at 17.25 in, corners sharp</td><td>Width 31.3</td><td>—</td></tr>
-  </tbody></table></div>
+  <div class="tablewrap"><table><thead><tr><th>ID</th><th>What</th><th>Expected</th><th>Measured</th></tr></thead><tbody data-k="meRows"></tbody></table></div>
   <h3>Tests</h3>
   <div class="tablewrap" id="checks"></div>
 </section>
@@ -259,22 +255,15 @@
 <section class="page" data-title="Risks" id="risks">
   <h2>Open questions &amp; risks</h2>
   <p class="lead">Each one is tied to the measurement or test that settles it.</p>
-  <div class="tablewrap"><table><thead><tr><th>Risk</th><th>Effect</th><th>Check</th><th>Fallback</th></tr></thead><tbody>
-    <tr><td>Offset differs from 12.4%</td><td>Picture shifts up to 2 in; mirror slope changes</td><td>M1 edge heights</td><td>Recompute; move mirror and window</td></tr>
-    <tr><td>Focus at 17.25 in (below rated 26.5 in)</td><td>Soft picture</td><td>M5</td><td>Raise table to 17 in</td></tr>
-    <tr><td>Lens height / side offset differ</td><td>0.9 in beam clearance shrinks</td><td>M2, M3</td><td>Re-solve tilt and mirror</td></tr>
-    <tr><td>Vents face cradle or glass</td><td>Overheating, lamp life</td><td>M4, T5</td><td>Rotate cradle or add duct</td></tr>
-    <tr><td>Plugs 0.56 in below glass</td><td>Plugs touch glass</td><td>Fit check</td><td>Re-solve cradle</td></tr>
-    <tr><td>Hot spot through dark grey film</td><td>Bright blob from some seats</td><td>T4</td><td>Light grey or 0.8–1.0 gain film</td></tr>
-    <tr><td>Ceiling-light reflections</td><td>Washed-out from some seats</td><td>Look in the room</td><td>Anti-reflective glass</td></tr>
-    <tr><td>Touch later</td><td>IR frame adds ~1 in around the glass</td><td>—</td><td>Plan before building walls</td></tr>
-  </tbody></table></div>
+  <div class="tablewrap"><table><thead><tr><th>Risk</th><th>Effect</th><th>Check</th><th>Fallback</th></tr></thead><tbody data-k="rkRows"></tbody></table></div>
 </section>
 
 <section class="page" data-title="Log" id="log">
   <h2>Change log</h2>
   <p class="lead">Newest first.</p>
   <div class="tablewrap"><table><thead><tr><th>Date</th><th>Change</th></tr></thead><tbody>
+    <tr><td class="num">2026-12-21</td><td>Size options added: 36 × 34, 36 × 24 and 32 × 28 in, each re-solved for a square-cornered picture at 16 in tall. 40 × 36 stays the chosen design. 3 × 2 ft only works with the fold along the length; 28 in wide needs 32 in long.</td></tr>
+    <tr><td class="num">2026-12-21</td><td>3D concept model added (Tripo AI, scaled to 40 × 36 × 16 in).</td></tr>
     <tr><td class="num">2026-12-21</td><td>M1 measured 48.0 × 30.5 in at 26.5 in → throw 0.552. Same cradle, angles and mirror; picture now 31.25 × 19.85 in (37 in diagonal); window and film resized.</td></tr>
     <tr><td class="num">2026-12-21</td><td>Table width decided: 36 in, for the full-resolution picture.</td></tr>
     <tr><td class="num">2026-12-21</td><td>Spec created: 40 × 36 × 16 in, projector 54°, mirror 18°. POC rig corrected to back raised 4.6 in and lens 1.5 in from the mirror.</td></tr>
@@ -285,7 +274,7 @@
     <li><a href="https://www.viewsonic.com/global/products/sheet/PS502W">ViewSonic PS502W product sheet</a></li>
     <li><a href="https://www.amazon.com/Rear-Projection-Screen-Material-Self/dp/B081GZSP92">Dark grey rear-projection film (Amazon)</a></li>
   </ul>
-  <p class="cap">Concept render is AI-generated and was checked against this spec's layout.</p>
+  <p class="cap">Concept render is AI-generated and was checked against the 40 × 36 layout.</p>
 </section>
 
 <div class="pager"><button id="prev"></button><button id="next" class="next"></button></div>
@@ -295,7 +284,9 @@
 <div class="tip" id="tip"></div>
 
 <script>
+const DESIGNS = [{"id":"40x36","label":"40 \u00d7 36 in","short":"40 \u00d7 36","L":40,"Wd":36,"Ht":16,"layout":"width","note":"Chosen design. Full 1280 \u00d7 800 picture at 37 in.","t":54,"beta":18.0,"a":3.5,"zm":1.0,"D":17.25,"toGlass":13.75,"clear":0.86,"foldOut":36,"crossOut":40,"foldInt":34.5,"crossInt":38.5,"yc":19.25,"lens":[8.33,4.83],"fl":[7.04,3.89],"fh":[10.68,6.54],"bl":[1.63,11.33],"bh":[5.27,13.98],"plug":[0.75,15.19],"axis":[10.39,2.0],"mlo":[9.92,1.85],"mhi":[19.29,4.89],"hb":[10.91,2.17],"ht":[18.2,4.54],"V":[10.39,-1.5],"beamSlope":9.21,"beamW":10.94,"mSlope":10,"mW":14,"wedgeLow":0.73,"wedgeHigh":3.82,"pic":{"W":31.25,"H":19.85,"diag":37,"near":12.85,"far":32.71,"y0":3.63,"y1":34.87},"win":{"W":30.75,"H":19.35,"x0":13.1,"x1":32.46,"y0":3.88,"y1":34.62},"film":[31.7,20.4],"glass":[38.38,34.38],"glassLb":30,"glassCost":[150,275],"band":13.1,"backRaise":7.44,"plugGap":0.56,"topGap":1.77,"projX":[1.63,10.68],"projY":[13.15,25.35],"hdmi":[2,10],"power":[30.0,37.0],"cut":24,"cutY":[7.25,31.25],"fans":[13.25,25.25],"plySheets":2,"cleatFt":12,"maskFt":6},{"id":"36x34","label":"36 \u00d7 34 in","short":"36 \u00d7 34","L":36,"Wd":34,"Ht":16,"layout":"width","note":"3 ft long; same layout, mirror and projector raised to shorten the throw.","t":46,"beta":22.0,"a":2.8,"zm":2.5,"D":15.05,"toGlass":12.25,"clear":0.83,"foldOut":34,"crossOut":36,"foldInt":32.5,"crossInt":34.5,"yc":17.25,"lens":[9.43,5.51],"fl":[8.28,4.4],"fh":[11.51,7.53],"bl":[1.89,11.02],"bh":[5.12,14.15],"plug":[0.84,15.23],"axis":[11.37,3.5],"mlo":[10.91,3.31],"mhi":[19.43,6.75],"hb":[11.8,3.67],"ht":[18.96,6.57],"V":[11.37,0.7],"beamSlope":9.18,"beamW":10.63,"mSlope":10,"mW":14,"wedgeLow":2.19,"wedgeHigh":5.94,"pic":{"W":27.26,"H":17.32,"diag":32,"near":13.52,"far":30.84,"y0":3.62,"y1":30.88},"win":{"W":26.76,"H":16.82,"x0":13.77,"x1":30.59,"y0":3.87,"y1":30.63},"film":[27.71,17.87],"glass":[34.38,32.38],"glassLb":25,"glassCost":[125,230],"band":13.77,"backRaise":6.62,"plugGap":0.52,"topGap":1.6,"projX":[1.89,11.51],"projY":[11.15,23.35],"hdmi":[2,10],"power":[26.0,33.0],"cut":24,"cutY":[5.25,29.25],"fans":[11.25,23.25],"plySheets":2,"cleatFt":11,"maskFt":6},{"id":"36x24","label":"36 \u00d7 24 in","short":"36 \u00d7 24","L":36,"Wd":24,"Ht":16,"layout":"length","note":"3 \u00d7 2 ft. Only works with the fold along the length: projector at one end, picture across the table.","t":28,"beta":31.0,"a":1.6,"zm":5.5,"D":10.85,"toGlass":9.25,"clear":0.75,"foldOut":36,"crossOut":24,"foldInt":34.5,"crossInt":22.5,"yc":11.25,"lens":[14.74,7.25],"fl":[13.99,5.84],"fh":[16.1,9.81],"bl":[5.87,10.16],"bh":[7.98,14.13],"plug":[4.54,14.84],"axis":[16.15,6.5],"mlo":[15.73,6.24],"mhi":[25.88,12.34],"hb":[16.4,6.65],"ht":[25.45,12.08],"V":[16.15,4.9],"beamSlope":11.84,"beamW":13.01,"mSlope":13,"mW":16,"wedgeLow":5.12,"wedgeHigh":11.82,"pic":{"W":19.65,"H":12.49,"diag":23,"near":17.7,"far":30.19,"y0":1.42,"y1":21.08},"win":{"W":19.15,"H":11.99,"x0":17.95,"x1":29.94,"y0":1.67,"y1":20.83},"film":[20.1,13.04],"glass":[34.38,22.38],"glassLb":17,"glassCost":[90,160],"band":17.95,"backRaise":4.32,"plugGap":0.91,"topGap":1.62,"projX":[5.87,16.1],"projY":[5.15,17.35],"hdmi":[2,4.4],"power":[19.6,21.0],"cut":18.0,"cutY":[2.25,20.25],"fans":[5.25,17.25],"plySheets":2,"cleatFt":10,"maskFt":5},{"id":"32x28","label":"32 \u00d7 28 in","short":"32 \u00d7 28","L":32,"Wd":28,"Ht":16,"layout":"length","note":"28 in short side. The fold needs 31.6 in, so 32 in long; 36 in long only adds black glass.","t":36,"beta":27.0,"a":2.0,"zm":4.0,"D":12.75,"toGlass":10.75,"clear":0.7,"foldOut":32,"crossOut":28,"foldInt":30.5,"crossInt":26.5,"yc":13.25,"lens":[10.56,6.18],"fl":[9.62,4.88],"fh":[12.26,8.52],"bl":[2.17,10.29],"bh":[4.82,13.93],"plug":[0.96,14.81],"axis":[12.17,5.0],"mlo":[11.73,4.77],"mhi":[20.21,9.09],"hb":[12.48,5.16],"ht":[19.76,8.87],"V":[12.17,3.0],"beamSlope":9.52,"beamW":10.63,"mSlope":11,"mW":14,"wedgeLow":3.65,"wedgeHigh":8.64,"pic":{"W":23.09,"H":14.67,"diag":27,"near":13.99,"far":28.67,"y0":1.7,"y1":24.8},"win":{"W":22.59,"H":14.17,"x0":14.24,"x1":28.42,"y0":1.95,"y1":24.55},"film":[23.54,15.22],"glass":[30.38,26.38],"glassLb":18,"glassCost":[90,165],"band":14.24,"backRaise":5.41,"plugGap":0.94,"topGap":1.82,"projX":[2.17,12.26],"projY":[7.15,19.35],"hdmi":[2,6.4],"power":[21.6,25.0],"cut":22.0,"cutY":[2.25,24.25],"fans":[7.25,19.25],"plySheets":2,"cleatFt":10,"maskFt":5}];
 const $ = s => document.querySelector(s), NS = 'http://www.w3.org/2000/svg';
+const n = v => String(+(+v).toFixed(2)), f2 = v => (+v).toFixed(2), f1 = v => (+v).toFixed(1);
 const pages = [...document.querySelectorAll('section.page')];
 const tabs = $('#tabs');
 pages.forEach((p, i) => { const b = document.createElement('button'); b.textContent = p.dataset.title; b.setAttribute('role','tab'); b.onclick = () => go(i, true); tabs.appendChild(b); });
@@ -309,124 +300,246 @@ function go(i, scroll){
   $('#prev').style.visibility = pv ? 'visible' : 'hidden'; $('#next').style.visibility = nx ? 'visible' : 'hidden';
   if (pv) $('#prev').innerHTML = `<small>← Previous</small>${pv.dataset.title}`;
   if (nx) $('#next').innerHTML = `<small>Next →</small>${nx.dataset.title}`;
-  history.replaceState(null, '', '#' + pages[cur].id);
+  history.replaceState(null, '', location.pathname + location.search + '#' + pages[cur].id);
   if (scroll) window.scrollTo({top: document.querySelector('nav.tabs').offsetTop, behavior:'smooth'});
 }
 $('#prev').onclick = () => go(cur - 1, true); $('#next').onclick = () => go(cur + 1, true);
-addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight') go(cur + 1, true); if (e.key === 'ArrowLeft') go(cur - 1, true); });
+addEventListener('keydown', e => { if (['INPUT','SELECT'].includes(e.target.tagName)) return; if (e.key === 'ArrowRight') go(cur + 1, true); if (e.key === 'ArrowLeft') go(cur - 1, true); if (e.key === 'Escape') closeMenu(); });
 const start = pages.findIndex(p => '#' + p.id === location.hash); go(start < 0 ? 0 : start, false);
 addEventListener('hashchange', () => { const k = pages.findIndex(p => '#' + p.id === location.hash); if (k >= 0 && k !== cur) go(k, true); });
 
 const tip = $('#tip');
-function showTip(e, t){ tip.textContent = t; tip.style.opacity = 1; tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 12) + 'px'; }
+function showTip(e, t){ tip.textContent = t; tip.style.opacity = 1; tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (e.clientY + 12) + 'px'; }
 function hideTip(){ tip.style.opacity = 0; }
-function el(tag, attrs, parent, text){ const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text) n.textContent = text; parent && parent.appendChild(n); return n; }
+function el(tag, attrs, parent, text){ const m = document.createElementNS(NS, tag); for (const k in attrs) m.setAttribute(k, attrs[k]); if (text) m.textContent = text; parent && parent.appendChild(m); return m; }
 const C = {line:'#3a4450', mute:'#94a1b0', ink:'#e8edf2', accent:'#4ea1ff', mirror:'#ff7a45', fill:'rgba(255,255,255,.04)', wood:'#2a2018'};
 
+// ---------- text for the selected size ----------
+function texts(d){
+  const W = d.pic.W, H = d.pic.H, wide = d.layout === 'width', def = d.id === DESIGNS[0].id;
+  const side = wide ? 'projector-side long wall' : 'projector-end wall';
+  const riser = d.fl[1] - 3.89 > 0.3 ? n(d.fl[1] - 3.89) : 0;
+  const mRiser = d.wedgeLow > 1.5;
+  const ang = wide ? 'across the table' : 'along the table';
+  return {
+    kSize: `${d.L} × ${d.Wd} × 16 in`, kDiag: `${d.pic.diag} in`, kAng: `${d.t}° / ${n(d.beta)}°`,
+    chip: def ? `<span class="chip def">Showing the chosen design · 40 × 36 in</span>` : `<span class="chip">Showing option ${d.short} in · not the chosen build</span>`,
+    ovLead: `A closed walnut box with a black glass top. Inside, a short-throw projector tipped ${d.t}° nose-down bounces off one first-surface mirror set at ${n(d.beta)}°, putting a true-rectangle ${n(W)} × ${n(H)} in picture onto dark grey film under the glass. It reads in a lit room.`,
+    ovPic: `${n(W)} × ${n(H)} in`, ovThrow: `${n(d.D)} in`,
+    ovThrowP: `${f2(d.a)} lens → mirror + ${f2(d.toGlass)} mirror → glass, along the lens axis.`,
+    hw1h: `1 · Projector, tipped ${d.t}°`,
+    hw1: `Sits in a plywood cradle at the ${wide ? 'projector side' : 'projector end'} of the table, lens ${n(d.a)} in from the mirror${riser ? `, raised ${riser} in on a riser to shorten the throw` : ''}.`,
+    hw2h: `2 · Mirror at ${n(d.beta)}°`,
+    hw3: `The beam fans away from the projector, so the projector never sits under the picture. It hides under a ${n(d.band)} in black band${wide ? '' : ' at one end'}.`,
+    ovLayout: wide ? '' : `<b>Picture turned 90°.</b> At ${d.Wd} in wide the fold only fits running along the length, so the picture's long side runs across the table. From the sofa (long side) it looks portrait: rotate the picture 90° in the source device, or watch from an end.`,
+    mdLead: wide ? `Drag to turn it, scroll or pinch to zoom. Scaled to this size: ${d.L} × ${d.Wd} × 16 in.` : `The 3D model is of the across-the-width layout, so it can't show this option.`,
+    mdNone: `In this ${d.short} in option the projector sits at one end and the picture's long side runs across the table. Use the Plan and Optics pages for its layout, or switch to a 40 × 36 or 36 × 34 size to see the model.`,
+    mdCap: wide ? `Concept model only: made with Tripo AI from an exact-scale blockout rendered into a photo${def ? '' : ', then stretched to this size, so the picture area is not to scale'}. ${def ? 'Size and layout match the spec; the picture is about 2 in deeper than the real 19.85 in. ' : ''}<a href="table.glb" download>Download GLB</a> (9.8 MB, metres, Y up, 40 × 36 × 16 in).` : '',
+    opLead: `Side section along the ${d.foldOut} in ${wide ? 'width' : 'length'}, to scale. Hover a row in the table, or a point in the drawing, to see where it is.`,
+    opCap: `X runs ${ang} from the projector-side inner wall; Z is height above the room floor. Interior floor Z 1.00, glass underside Z 15.75. Y runs the other way, from the ${wide ? 'left end' : 'near long side'}.`,
+    opRule: `For a square-cornered picture, the mirror angle follows the projector tilt. Drag to see the pairing (this size uses ${d.t}° / ${n(d.beta)}°; your POC rig uses 30° / 30°).`,
+    plLead: `From above with the glass removed. Everything that isn't picture sits in the ${n(d.band)} in band on the projector ${wide ? 'side' : 'end'}. Hover any part.`,
+    prLead: `ViewSonic PS502W, held at ${d.t}° in a plywood cradle. Keystone 0, digital zoom 0. Start in <b>Front Table</b> mode: the mirror flip and viewing through the film cancel out. Text backward → Rear Table. Upside down for the main seat → the matching Ceiling mode.`,
+    prCradle: [
+      `<b style="color:var(--ink)">Base plate</b> ¾ in Baltic birch, 13.0 × 9.5 in, at ${d.t}.0°.`,
+      `<b style="color:var(--ink)">Front lip</b> ¾ × 1½ in, catches the bottom-front edge at X ${f2(d.fl[0])}, Z ${f2(d.fl[1])}.`,
+      riser ? `<b style="color:var(--ink)">Riser</b> the cradle stands ${riser} in higher than in the 40 × 36 design; build the gussets that much taller.` : '',
+      `<b style="color:var(--ink)">Gussets</b> two ${d.t}° triangles screwed to the bottom panel.`,
+      `<b style="color:var(--ink)">Strap</b> 1 in hook-and-loop; lifts out without tools for lamp changes.`,
+      `<b style="color:var(--ink)">Clearance</b> 3.9 in around intake and exhaust vents.`,
+      `<b style="color:var(--ink)">Cables</b> right-angle HDMI and C13: the back panel faces up with ${n(d.plugGap)} in to the glass.`].filter(Boolean).map(s => `<li>${s}</li>`).join(''),
+    miLead: `A ${d.mSlope} × ${d.mW} in first-surface mirror on a ${n(d.beta)}° plywood wedge${mRiser ? ' standing on a riser' : ''}. A back-silvered mirror would reflect twice and leave a faint double image.`,
+    miRows: rows([
+      ['Type','First-surface, enhanced aluminium, protected overcoat'],
+      ['Size',`${f1(d.mSlope)} in along the slope × ${f1(d.mW)} in wide. Beam needs ${f1(d.beamSlope)} × ${f1(d.beamW)} in plus margins`],
+      ['Substrate','3 mm float glass, 4–6 waves/in or flatter'],
+      ['Angle',`${f1(d.beta)}° ±0.5° from horizontal, face up toward the projector`],
+      ['Position',`Lower edge X ${f2(d.mlo[0])}, Z ${f2(d.mlo[1])} · axis lands X ${f2(d.axis[0])}, Z ${f2(d.axis[1])} · upper edge X ${f2(d.mhi[0])}, Z ${f2(d.mhi[1])}`],
+      ['Wedge',`Glued-up ¾ in Baltic birch, ${n(d.mW + 0.5)} × ${f1(d.mSlope)} in, ${f2(d.wedgeLow)} in thick at the low end, ${f2(d.wedgeHigh)} in at the high end${mRiser ? ' (build it as an open box with a sloped ply top)' : ''}`],
+      ['Fixing','Three neutral-cure silicone dots + two ¼ in stops on the lower edge'],
+      ['Trim','0.05 in shim under the high end ≈ 0.3°'],
+      ['Cleaning','Blow off dust; one pass of IPA-wet lens tissue if needed']]),
+    topRows: rows([
+      ['Glass','Low-iron (Starphire / Optiwhite) tempered, ¼ in, clear both faces, no etch'],
+      ['Glass size',`<span style="font-family:var(--mono)">${f2(d.glass[0]).replace(/0$/,'')} × ${f2(d.glass[1]).replace(/0$/,'')} in</span>`],
+      ['Edges','Flat polish, ⅛ in eased corners (hidden in the walls)'],
+      ['Weight',`≈ ${d.glassLb} lb`],
+      ['Support','¾ × ¾ in hardwood cleats, tops at Z 15.69, ¹⁄₁₆ in clear bumpers every 8 in'],
+      ['Film','Dark grey rear-projection film (≈54% transmission, 95% haze), applied wet'],
+      ['Film size',`<span style="font-family:var(--mono)">${n(d.film[0])} × ${n(d.film[1])} in</span>`],
+      ['Window',`<span style="font-family:var(--mono)">${n(d.win.W)} × ${n(d.win.H)} in at X ${f2(d.win.x0)}–${f2(d.win.x1)}, Y ${f2(d.win.y0)}–${f2(d.win.y1)}</span>`],
+      ['Mask','Matte black opaque vinyl outside the window, applied before the film']]),
+    stLead: `A closed ¾ in Baltic birch box on ¼ in glides. A removable panel in the ${side} gives access and carries the exhaust fans.`,
+    stRows: structure(d),
+    thAir: `Cool air enters low through filtered intakes on the far ${wide ? 'wall' : 'end'}, passes over the mirror, and exits through the fans high on the ${side}. Clean the filters monthly: they keep dust off the mirror.`,
+    thPow: `Surge strip on the bottom panel at X 1–6, Y ${n(d.power[0])}–${n(d.power[1])}. One mains cord out through a 2 in grommet. About 320 W total.`,
+    thSig: `Streaming stick or mini PC on HDMI 1 at X 1–6, Y ${n(d.hdmi[0])}–${n(d.hdmi[1])}. IR repeater eye on an end wall so the remote works.`,
+    meRows: [
+      ['M1','Image at 26.5 in throw: width, height, edge heights above lens','50.9 wide; bottom 3.9, top 35.7 above lens','<b>48.0 × 30.5</b> (throw 0.552). Edge heights pending'],
+      ['M2','Lens centre height above the projector\'s bottom face','1.6 (assumed)','—'],
+      ['M3','Lens side offset from the left side','6.1 if centred','—'],
+      ['M4','Vents, IR eye, rear panel layout','From manual','—'],
+      ['M5',`Focus at ${n(d.D)} in, corners sharp`,`Width ${f1(W)}`,'—']].map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join(''),
+    rkRows: [
+      ['Offset differs from 12.4%','Picture shifts up to 2 in; mirror slope changes','M1 edge heights','Recompute; move mirror and window'],
+      [`Focus at ${n(d.D)} in (below rated 26.5 in)`,'Soft picture','M5','Raise table to 17 in'],
+      ['Lens height / side offset differ',`${n(d.clear)} in beam clearance shrinks`,'M2, M3','Re-solve tilt and mirror'],
+      ['Vents face cradle or glass','Overheating, lamp life','M4, T5','Rotate cradle or add duct'],
+      [`Plugs ${n(d.plugGap)} in below glass`,'Plugs touch glass','Fit check','Re-solve cradle'],
+      wide ? null : ['Picture sideways from the sofa','Portrait view from the long side','Look in the room','Rotate output 90° in the source, or pick a wider table'],
+      d.t < 40 ? [`Shallow ${d.t}° tilt, lens ${n(d.a)} in from the mirror`,'Little room to adjust; mirror sits close to the lens','T2 on the rig','Larger table option'] : null,
+      ['Hot spot through dark grey film','Bright blob from some seats','T4','Light grey or 0.8–1.0 gain film'],
+      ['Ceiling-light reflections','Washed-out from some seats','Look in the room','Anti-reflective glass'],
+      ['Touch later','IR frame adds ~1 in around the glass','—','Plan before building walls']].filter(Boolean).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join(''),
+  };
+}
+function rows(a){ return a.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join(''); }
+function structure(d){
+  const wide = d.layout === 'width', i = d.L - 1.5, j = d.Wd - 1.5;
+  const cut = `${n(d.cut)} × 9.0 access cut-out at Y ${n(d.cutY[0])}–${n(d.cutY[1])}, Z 3.5–12.5`;
+  const r = wide ? [
+    ['Long wall, projector side',1,`${f1(d.L)} × 15.75 × ¾`,cut],
+    ['Long wall, far side',1,`${f1(d.L)} × 15.75 × ¾`,'Two 120 mm filtered intakes, low'],
+    ['End walls',2,`${n(j)} × 15.75 × ¾`,'Between the long walls']] : [
+    ['Long walls',2,`${f1(d.L)} × 15.75 × ¾`,'Plain'],
+    ['End wall, projector end',1,`${n(j)} × 15.75 × ¾`,cut + '; between the long walls'],
+    ['End wall, far end',1,`${n(j)} × 15.75 × ¾`,'Two 120 mm filtered intakes, low']];
+  r.push(['Bottom panel',1,`${n(i)} × ${n(j)} × ¾`,'Z 0.25–1.00, interior floor at Z 1.00'],
+    ['Glass cleats','2 + 2',`${n(i)} / ${n(j - 1.5)} × ¾ × ¾`,'Hardwood, tops at Z 15.69'],
+    ['Access panel',1,`${n(d.cut + 1.5)} × 10.5 × ¾`,'6 × ¼-20 threaded inserts; carries the fans'],
+    ['Corner blocks',4,'1½ × 1½ × 14.0','Inside vertical corners, Z 1.0–15.0'],
+    ['Glides',4,'¼ high, 1 dia','Under the corners']);
+  return r.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td><td class="num">${x[2]}</td><td>${x[3]}</td></tr>`).join('');
+}
+
 // ---------- side section ----------
-const S = $('#side'), X = v => 54.25 + 19 * v, Z = v => 380 - 19 * v, P = (x, z) => `${X(x)},${Z(z)}`;
-const pts = [
-  ['Lens centre', 8.33, 4.83, 'Assumes lens 1.6 in above the bottom face (M2)'],
-  ['Projector bottom-front edge', 7.04, 3.89, 'Rests in the cradle lip'],
-  ['Projector top-front edge', 10.68, 6.54, 'Clears the picture beam by 0.9 in'],
-  ['Projector bottom-back edge', 1.63, 11.33, '7.44 in above the front edge'],
-  ['Projector top-back edge', 5.27, 13.98, '1.77 in below the glass'],
-  ['Cable plug ends', 0.75, 15.19, 'Right-angle plugs, 0.56 in below glass'],
-  ['Axis hits mirror', 10.39, 2.00, '3.50 in from the lens'],
-  ['Mirror lower edge', 9.92, 1.85, ''],
-  ['Mirror upper edge', 19.29, 4.89, 'Slope 9.86 in'],
-  ['Picture near edge', 12.85, 15.75, ''],
-  ['Picture far edge', 32.71, 15.75, 'Picture runs Y 3.63 to 34.87'],
-];
+const S = $('#side'), X = v => 54.25 + 19 * v, Z = v => 380 - 19 * v, P = (p, q) => `${X(p)},${Z(q)}`, PP = a => P(a[0], a[1]);
+let pts = [];
 const layers = {};
-function drawSide(){
+function drawSide(d){
+  const W = d.pic.W, fi = d.foldInt, slope = Math.hypot(d.mhi[0] - d.mlo[0], d.mhi[1] - d.mlo[1]);
+  pts = [
+    ['Lens centre', d.lens, 'Assumes lens 1.6 in above the bottom face (M2)'],
+    ['Projector bottom-front edge', d.fl, 'Rests in the cradle lip'],
+    ['Projector top-front edge', d.fh, `Clears the picture beam by ${n(f1(d.clear))} in`],
+    ['Projector bottom-back edge', d.bl, `${f2(d.backRaise)} in above the front edge`],
+    ['Projector top-back edge', d.bh, `${f2(d.topGap)} in below the glass`],
+    ['Cable plug ends', d.plug, `Right-angle plugs, ${f2(d.plugGap)} in below glass`],
+    ['Axis hits mirror', d.axis, `${f2(d.a)} in from the lens`],
+    ['Mirror lower edge', d.mlo, ''],
+    ['Mirror upper edge', d.mhi, `Slope ${f2(slope)} in`],
+    ['Picture near edge', [d.pic.near, 15.75], ''],
+    ['Picture far edge', [d.pic.far, 15.75], `Picture runs Y ${f2(d.pic.y0)} to ${f2(d.pic.y1)}`],
+  ];
   S.innerHTML = '';
   const defs = el('defs', {}, S); const m = el('marker', {id:'ar', viewBox:'0 0 10 10', refX:9, refY:5, markerWidth:6, markerHeight:6, orient:'auto-start-reverse'}, defs); el('path', {d:'M0 0L10 5L0 10z', fill:C.mute}, m);
   el('line', {x1:20, y1:Z(0), x2:744, y2:Z(0), stroke:C.line}, S);
   const box = el('g', {fill:'none', stroke:C.line, 'stroke-width':1.25}, S);
   el('rect', {x:X(-0.75), y:Z(16), width:19*0.75, height:19*15.75, fill:C.wood}, box);
-  el('rect', {x:X(34.5), y:Z(16), width:19*0.75, height:19*15.75, fill:C.wood}, box);
-  el('rect', {x:X(0), y:Z(1), width:19*34.5, height:19*0.75, fill:C.wood}, box);
-  el('rect', {x:X(0.06), y:Z(16), width:19*34.38, height:19*0.25, fill:'#05070a', stroke:'#56606c'}, S);
+  el('rect', {x:X(fi), y:Z(16), width:19*0.75, height:19*15.75, fill:C.wood}, box);
+  el('rect', {x:X(0), y:Z(1), width:19*fi, height:19*0.75, fill:C.wood}, box);
+  el('rect', {x:X(0.06), y:Z(16), width:19*(fi - 0.12), height:19*0.25, fill:'#05070a', stroke:'#56606c'}, S);
   layers.beam = el('g', {}, S);
-  el('polygon', {points:`${P(8.33,4.83)} ${P(10.91,2.17)} ${P(18.2,4.54)}`, fill:'rgba(78,161,255,.16)', stroke:'rgba(78,161,255,.6)'}, layers.beam);
-  el('polygon', {points:`${P(10.91,2.17)} ${P(12.85,15.75)} ${P(32.71,15.75)} ${P(18.2,4.54)}`, fill:'rgba(78,161,255,.12)', stroke:'rgba(78,161,255,.6)'}, layers.beam);
-  layers.axis = el('path', {d:`M${P(8.33,4.83)}L${P(10.39,2)}L${P(10.39,15.75)}`, fill:'none', stroke:C.mute, 'stroke-dasharray':'4 4'}, S);
-  el('line', {x1:X(12.85), y1:Z(15.75), x2:X(32.71), y2:Z(15.75), stroke:C.accent, 'stroke-width':3}, S);
-  el('polygon', {points:`${P(7.04,3.89)} ${P(1.63,11.33)} ${P(1.63,1)} ${P(7.04,1)}`, fill:'#1d232b', stroke:C.line}, S);
-  el('polygon', {points:`${P(7.04,3.89)} ${P(10.68,6.54)} ${P(5.27,13.98)} ${P(1.63,11.33)}`, fill:'#20262e', stroke:'#7c8794', 'stroke-width':1.5}, S);
-  el('polygon', {points:`${P(9.92,1.85)} ${P(19.29,4.89)} ${P(19.29,1)} ${P(9.92,1)}`, fill:'#1d232b', stroke:C.line}, S);
-  el('line', {x1:X(9.92), y1:Z(1.85), x2:X(19.29), y2:Z(4.89), stroke:C.mirror, 'stroke-width':4}, S);
+  el('polygon', {points:`${PP(d.lens)} ${PP(d.hb)} ${PP(d.ht)}`, fill:'rgba(78,161,255,.16)', stroke:'rgba(78,161,255,.6)'}, layers.beam);
+  el('polygon', {points:`${PP(d.hb)} ${P(d.pic.near,15.75)} ${P(d.pic.far,15.75)} ${PP(d.ht)}`, fill:'rgba(78,161,255,.12)', stroke:'rgba(78,161,255,.6)'}, layers.beam);
+  layers.axis = el('path', {d:`M${PP(d.lens)}L${PP(d.axis)}L${P(d.axis[0],15.75)}`, fill:'none', stroke:C.mute, 'stroke-dasharray':'4 4'}, S);
+  el('line', {x1:X(d.pic.near), y1:Z(15.75), x2:X(d.pic.far), y2:Z(15.75), stroke:C.accent, 'stroke-width':3}, S);
+  el('polygon', {points:`${PP(d.fl)} ${PP(d.bl)} ${P(d.bl[0],1)} ${P(d.fl[0],1)}`, fill:'#1d232b', stroke:C.line}, S);
+  el('polygon', {points:`${PP(d.fl)} ${PP(d.fh)} ${PP(d.bh)} ${PP(d.bl)}`, fill:'#20262e', stroke:'#7c8794', 'stroke-width':1.5}, S);
+  el('polygon', {points:`${PP(d.mlo)} ${PP(d.mhi)} ${P(d.mhi[0],1)} ${P(d.mlo[0],1)}`, fill:'#1d232b', stroke:C.line}, S);
+  el('line', {x1:X(d.mlo[0]), y1:Z(d.mlo[1]), x2:X(d.mhi[0]), y2:Z(d.mhi[1]), stroke:C.mirror, 'stroke-width':4}, S);
   const lab = (x, y, t, o = {}) => el('text', Object.assign({x, y, fill:C.mute, 'font-size':12}, o), S, t);
   lab(60, 66, 'Glass ¼ in · black mask over projector');
-  lab(X(22.78), 66, 'Picture 19.85 in deep', {fill:C.ink, 'text-anchor':'middle', 'font-weight':600});
-  lab(60, 108, 'PS502W · 54° nose-down', {fill:C.ink, 'font-weight':600});
-  lab(X(4.3), Z(2.2), '54° cradle', {'text-anchor':'middle'});
-  lab(X(16.4), Z(2.3), 'Mirror 18°', {'text-anchor':'middle', fill:C.ink, 'font-weight':600});
+  lab(X((d.pic.near + d.pic.far) / 2), 66, `Picture ${n(d.pic.H)} in ${d.layout === 'width' ? 'deep' : 'along the length'}`, {fill:C.ink, 'text-anchor':'middle', 'font-weight':600});
+  lab(60, 108, `PS502W · ${d.t}° nose-down`, {fill:C.ink, 'font-weight':600});
+  lab(X((d.fl[0] + d.bl[0]) / 2), Z(Math.min(2.2, (d.fl[1] + 1) / 2)), `${d.t}° cradle`, {'text-anchor':'middle'});
+  lab(X((d.mlo[0] + d.mhi[0]) / 2 + 0.6), Z(d.mlo[1] < 2.6 ? 2.3 : Math.max(1.6, (d.mlo[1] + 1) / 2)), `Mirror ${n(d.beta)}°`, {'text-anchor':'middle', fill:C.ink, 'font-weight':600});
   el('path', {d:`M${X(-0.75)} ${Z(10)}H22`, stroke:C.mute, 'marker-end':'url(#ar)'}, S); lab(30, Z(10) - 8, 'out', {'text-anchor':'middle'});
-  el('path', {d:`M742 ${Z(4.75)}H${X(35.25)}`, stroke:C.mute, 'marker-end':'url(#ar)'}, S); lab(734, Z(4.75) - 8, 'in', {'text-anchor':'middle'});
-  el('path', {d:`M${X(-0.75)} 404H${X(35.25)}`, stroke:C.mute, 'marker-start':'url(#ar)', 'marker-end':'url(#ar)'}, S);
-  lab(X(17.25), 426, '36.0 in outside · 34.5 in inside · glass top 16.0 in above floor', {'text-anchor':'middle', fill:C.ink});
+  el('path', {d:`M${X(fi + 0.75) + 18} ${Z(4.75)}H${X(fi + 0.75)}`, stroke:C.mute, 'marker-end':'url(#ar)'}, S); lab(X(fi + 0.75) + 10, Z(4.75) - 8, 'in', {'text-anchor':'middle'});
+  el('path', {d:`M${X(-0.75)} 404H${X(fi + 0.75)}`, stroke:C.mute, 'marker-start':'url(#ar)', 'marker-end':'url(#ar)'}, S);
+  lab(X(fi / 2), 426, `${f1(d.foldOut)} in outside · ${n(fi)} in inside · glass top 16.0 in above floor`, {'text-anchor':'middle', fill:C.ink});
   layers.dots = el('g', {}, S);
-  pts.forEach((p, i) => { const c = el('circle', {cx:X(p[1]), cy:Z(p[2]), r:5, fill:C.accent, stroke:'#0b0d10', 'stroke-width':2, style:'cursor:pointer', 'data-i':i}, layers.dots);
-    c.addEventListener('mousemove', e => { showTip(e, `${p[0]} · X ${p[1].toFixed(2)} · Z ${p[2].toFixed(2)}`); hl(i); }); c.addEventListener('mouseleave', () => { hideTip(); hl(-1); }); });
+  pts.forEach((p, i) => { const c = el('circle', {cx:X(p[1][0]), cy:Z(p[1][1]), r:5, fill:C.accent, stroke:'#0b0d10', 'stroke-width':2, style:'cursor:pointer'}, layers.dots);
+    c.addEventListener('mousemove', e => { showTip(e, `${p[0]} · X ${f2(p[1][0])} · Z ${f2(p[1][1])}`); hl(i); }); c.addEventListener('mouseleave', () => { hideTip(); hl(-1); }); });
+  const tb = $('#pts tbody'); tb.innerHTML = '';
+  pts.forEach((p, i) => { const tr = document.createElement('tr'); tr.innerHTML = `<td>${p[0]}</td><td class="num">${f2(p[1][0])}</td><td class="num">${f2(p[1][1])}</td><td style="color:var(--mute)">${p[2]}</td>`; tr.onmouseenter = () => hl(i); tr.onmouseleave = () => hl(-1); tb.appendChild(tr); });
+  applyBeamView();
 }
-drawSide();
-const tb = $('#pts tbody');
-pts.forEach((p, i) => { const tr = document.createElement('tr'); tr.innerHTML = `<td>${p[0]}</td><td class="num">${p[1].toFixed(2)}</td><td class="num">${p[2].toFixed(2)}</td><td style="color:var(--mute)">${p[3]}</td>`; tr.onmouseenter = () => hl(i); tr.onmouseleave = () => hl(-1); tb.appendChild(tr); });
-function hl(i){ [...tb.children].forEach((r, k) => r.classList.toggle('hot', k === i)); [...layers.dots.children].forEach((c, k) => { c.setAttribute('r', k === i ? 8 : 5); c.setAttribute('fill', k === i ? '#fff' : C.accent); }); }
-$('#beamToggle').onclick = e => { const v = e.target.dataset.v; if (!v) return; [...e.currentTarget.children].forEach(b => b.classList.toggle('on', b === e.target)); layers.beam.style.display = v === 'beam' ? '' : 'none'; layers.axis.style.display = v === 'clean' ? 'none' : ''; };
-const tilt = $('#tilt'); const upd = () => { const t = +tilt.value; $('#tiltOut').textContent = `projector ${t}° nose-down → mirror ${(45 - t/2).toFixed(1)}°`; }; tilt.oninput = upd; upd();
+function hl(i){ [...$('#pts tbody').children].forEach((r, k) => r.classList.toggle('hot', k === i)); [...layers.dots.children].forEach((c, k) => { c.setAttribute('r', k === i ? 8 : 5); c.setAttribute('fill', k === i ? '#fff' : C.accent); }); }
+let beamView = 'beam';
+function applyBeamView(){ layers.beam.style.display = beamView === 'beam' ? '' : 'none'; layers.axis.style.display = beamView === 'clean' ? 'none' : ''; }
+$('#beamToggle').onclick = e => { const v = e.target.dataset.v; if (!v) return; [...e.currentTarget.children].forEach(b => b.classList.toggle('on', b === e.target)); beamView = v; applyBeamView(); };
+const tilt = $('#tilt'); const upd = () => { const t = +tilt.value; $('#tiltOut').textContent = `projector ${t}° nose-down → mirror ${(45 - t/2).toFixed(1)}°`; }; tilt.oninput = upd;
 
 // ---------- plan view ----------
-const PL = $('#planSvg'), PX = y => 80 + 15 * (y + 0.75), PY = x => 90 + 15 * (x + 0.75), L = v => 15 * v;
-const parts = [
-  ['Outer box 40.0 × 36.0 in', -0.75, 39.25, -0.75, 35.25, {fill:'none', stroke:C.line}],
-  ['Inside 38.5 × 34.5 in', 0, 38.5, 0, 34.5, {fill:'none', stroke:'#2c343e'}],
-  ['Black-masked band over projector, 13.1 in', 0, 38.5, 0, 13.1, {fill:'rgba(255,255,255,.03)', stroke:'none'}],
-  ['Picture 31.25 × 19.85 in (Y 3.63–34.87, X 12.85–32.71)', 3.63, 34.87, 12.85, 32.71, {fill:'rgba(78,161,255,.13)', stroke:C.accent, 'stroke-width':2}],
-  ['Visible window 30.75 × 19.35 in', 3.88, 34.62, 13.10, 32.46, {fill:'none', stroke:C.accent, 'stroke-dasharray':'4 3'}],
-  ['Mirror 14 × 10 in (below picture)', 12.25, 26.25, 9.92, 19.29, {fill:'rgba(255,122,69,.06)', stroke:C.mirror, 'stroke-width':2, 'stroke-dasharray':'6 4'}],
-  ['Projector 12.2 in wide, lens on Y 19.25', 13.15, 25.35, 1.63, 10.68, {fill:'#20262e', stroke:'#7c8794', 'stroke-width':1.5}],
-  ['HDMI source', 2, 10, 1, 6, {fill:'#171c22', stroke:C.line}],
-  ['Power strip', 30, 37, 1, 6, {fill:'#171c22', stroke:C.line}],
-];
-parts.forEach(p => { const r = el('rect', Object.assign({x:PX(p[1]), y:PY(p[3]), width:L(p[2]-p[1]), height:L(p[4]-p[3]), rx:3}, p[5]), PL);
-  if (p[5].fill !== 'none' || p[0].startsWith('Visible')) { r.style.cursor = 'pointer'; r.addEventListener('mousemove', e => { showTip(e, p[0]); r.setAttribute('opacity', .8); }); r.addEventListener('mouseleave', () => { hideTip(); r.setAttribute('opacity', 1); }); } });
-[13.25, 25.25].forEach(y => { const f = el('rect', {x:PX(y)-35, y:PY(-0.75), width:70, height:11, fill:'#7c8794', rx:2}, PL); f.addEventListener('mousemove', e => showTip(e, `Exhaust fan, Y ${y}, Z 10.0`)); f.addEventListener('mouseleave', hideTip);
-  const g = el('rect', {x:PX(y)-35, y:PY(34.5), width:70, height:11, fill:'none', stroke:'#7c8794', rx:2}, PL); g.addEventListener('mousemove', e => showTip(e, `Filtered intake, Y ${y}, Z 4.75`)); g.addEventListener('mouseleave', hideTip); });
-el('circle', {cx:PX(19.25), cy:PY(8.33), r:4, fill:C.accent}, PL);
-const pt = (x, y, t, o = {}) => el('text', Object.assign({x, y, fill:C.mute, 'font-size':12, 'text-anchor':'middle', 'pointer-events':'none'}, o), PL, t);
-pt(PX(19.25), 78, 'Exhaust fans on access panel');
-pt(PX(19.25), PY(4.8), 'Projector', {fill:C.ink, 'font-weight':600, 'font-size':13});
-pt(PX(6), PY(3.5)+4, 'HDMI source'); pt(PX(33.5), PY(3.5)+4, 'Power strip');
-pt(PX(19.25), PY(17.6), 'Mirror (below)', {fill:C.mirror});
-pt(PX(19.25), PY(27.5), 'Picture 31.25 × 19.85 in', {fill:C.ink, 'font-weight':600, 'font-size':14});
-pt(PX(19.25), PY(27.5)+18, '37 in diagonal · 16:10');
-pt(PX(19.25), 650, 'Filtered intakes, low on far wall');
-pt(PX(19.25), 686, '40.0 in', {fill:C.ink});
-el('text', {x:722, y:PY(17.25), fill:C.ink, 'font-size':12, 'text-anchor':'middle', transform:`rotate(-90 722 ${PY(17.25)})`}, PL, '36.0 in');
-const dm = el('defs', {}, PL), mk = el('marker', {id:'ar2', viewBox:'0 0 10 10', refX:9, refY:5, markerWidth:6, markerHeight:6, orient:'auto-start-reverse'}, dm); el('path', {d:'M0 0L10 5L0 10z', fill:C.mute}, mk);
-el('path', {d:`M${PX(-0.75)} 666H${PX(39.25)}`, stroke:C.mute, 'marker-start':'url(#ar2)', 'marker-end':'url(#ar2)'}, PL);
-el('path', {d:`M700 ${PY(-0.75)}V${PY(35.25)}`, stroke:C.mute, 'marker-start':'url(#ar2)', 'marker-end':'url(#ar2)'}, PL);
+const PL = $('#planSvg');
+function drawPlan(d){
+  PL.innerHTML = '';
+  const wide = d.layout === 'width', s = 15, ox = (760 - s * d.L) / 2 + s * 0.75, oy = 90 + s * 0.75;
+  // fold coord x, cross coord y -> svg
+  const R = (x0, x1, y0, y1) => wide ? {x:ox + s*y0, y:oy + s*x0, width:s*(y1-y0), height:s*(x1-x0)} : {x:ox + s*x0, y:oy + s*y0, width:s*(x1-x0), height:s*(y1-y0)};
+  const Pt = (x, y) => wide ? [ox + s*y, oy + s*x] : [ox + s*x, oy + s*y];
+  const fi = d.foldInt, ci = d.crossInt, yc = d.yc, ax = wide ? 'Y' : 'Y';
+  const parts = [
+    [`Outer box ${f1(d.L)} × ${f1(d.Wd)} in`, -0.75, fi + 0.75, -0.75, ci + 0.75, {fill:'none', stroke:C.line}],
+    [`Inside ${n(d.L - 1.5)} × ${n(d.Wd - 1.5)} in`, 0, fi, 0, ci, {fill:'none', stroke:'#2c343e'}],
+    [`Black-masked band over projector, ${n(d.band)} in`, 0, d.band, 0, ci, {fill:'rgba(255,255,255,.03)', stroke:'none'}],
+    [`Picture ${n(d.pic.W)} × ${n(d.pic.H)} in (Y ${f2(d.pic.y0)}–${f2(d.pic.y1)}, X ${f2(d.pic.near)}–${f2(d.pic.far)})`, d.pic.near, d.pic.far, d.pic.y0, d.pic.y1, {fill:'rgba(78,161,255,.13)', stroke:C.accent, 'stroke-width':2}],
+    [`Visible window ${n(d.win.W)} × ${n(d.win.H)} in`, d.win.x0, d.win.x1, d.win.y0, d.win.y1, {fill:'none', stroke:C.accent, 'stroke-dasharray':'4 3'}],
+    [`Mirror ${d.mW} × ${d.mSlope} in (below picture)`, d.mlo[0], d.mhi[0], yc - d.mW / 2, yc + d.mW / 2, {fill:'rgba(255,122,69,.06)', stroke:C.mirror, 'stroke-width':2, 'stroke-dasharray':'6 4'}],
+    [`Projector 12.2 in wide, lens on Y ${n(yc)}`, d.projX[0], d.projX[1], d.projY[0], d.projY[1], {fill:'#20262e', stroke:'#7c8794', 'stroke-width':1.5}],
+    ['HDMI source', 1, 6, d.hdmi[0], d.hdmi[1], {fill:'#171c22', stroke:C.line}],
+    ['Power strip', 1, 6, d.power[0], d.power[1], {fill:'#171c22', stroke:C.line}],
+  ];
+  parts.forEach(p => { const r = el('rect', Object.assign(R(p[1], p[2], p[3], p[4]), {rx:3}, p[5]), PL);
+    if (p[5].fill !== 'none' || p[0].startsWith('Visible')) { r.style.cursor = 'pointer'; r.addEventListener('mousemove', e => { showTip(e, p[0]); r.setAttribute('opacity', .8); }); r.addEventListener('mouseleave', () => { hideTip(); r.setAttribute('opacity', 1); }); } });
+  d.fans.forEach(y => {
+    const fr = wide ? {x:Pt(0, y)[0] - 35, y:Pt(-0.75, 0)[1], width:70, height:11} : {x:Pt(-0.75, 0)[0], y:Pt(0, y)[1] - 35, width:11, height:70};
+    const f = el('rect', Object.assign(fr, {fill:'#7c8794', rx:2}), PL); f.addEventListener('mousemove', e => showTip(e, `Exhaust fan, Y ${n(y)}, Z 10.0`)); f.addEventListener('mouseleave', hideTip);
+    const gr = wide ? {x:Pt(0, y)[0] - 35, y:Pt(fi, 0)[1], width:70, height:11} : {x:Pt(fi, 0)[0], y:Pt(0, y)[1] - 35, width:11, height:70};
+    const g = el('rect', Object.assign(gr, {fill:'none', stroke:'#7c8794', rx:2}), PL); g.addEventListener('mousemove', e => showTip(e, `Filtered intake, Y ${n(y)}, Z 4.75`)); g.addEventListener('mouseleave', hideTip); });
+  const lp = Pt(d.lens[0], yc); el('circle', {cx:lp[0], cy:lp[1], r:4, fill:C.accent}, PL);
+  const pt = (q, t, o = {}) => el('text', Object.assign({x:q[0], y:q[1], fill:C.mute, 'font-size':12, 'text-anchor':'middle', 'pointer-events':'none'}, o), PL, t);
+  const pc = Pt((d.pic.near + d.pic.far) / 2, yc);
+  if (wide) pt([Pt(0, yc)[0], 78], 'Exhaust fans on access panel');
+  else pt([Pt(-0.75, 0)[0] - 8, Pt(0, yc)[1]], 'Exhaust fans', {transform:`rotate(-90 ${Pt(-0.75, 0)[0] - 8} ${Pt(0, yc)[1]})`});
+  const prc = Pt((d.projX[0] + d.projX[1]) / 2, yc);
+  pt([prc[0], prc[1] + (wide ? -6 : 4)], 'Projector', {fill:C.ink, 'font-weight':600, 'font-size':13});
+  pt(Pt(3.5, (d.hdmi[0] + d.hdmi[1]) / 2).map((v, k) => k ? v + 4 : v), wide ? 'HDMI source' : 'HDMI', {'font-size':11});
+  pt(Pt(3.5, (d.power[0] + d.power[1]) / 2).map((v, k) => k ? v + 4 : v), wide ? 'Power strip' : 'Power', {'font-size':11});
+  const mc = Pt((d.mlo[0] + d.mhi[0]) / 2, yc);
+  pt([mc[0], mc[1] + (wide ? 0 : -d.mW * s / 2 - 6)], 'Mirror (below)', {fill:C.mirror});
+  pt([pc[0], pc[1] + (wide ? 10 : 0)], `Picture ${n(d.pic.W)} × ${n(d.pic.H)} in`, {fill:C.ink, 'font-weight':600, 'font-size':14});
+  pt([pc[0], pc[1] + (wide ? 28 : 18)], `${d.pic.diag} in diagonal · 16:10`);
+  const bottom = oy + s * (d.Wd - 0.75);
+  if (wide) pt([Pt(0, yc)[0], bottom + 26], 'Filtered intakes, low on far wall');
+  else pt([Pt(fi + 0.75, 0)[0] + 8, Pt(0, yc)[1]], 'Intakes', {transform:`rotate(90 ${Pt(fi + 0.75, 0)[0] + 8} ${Pt(0, yc)[1]})`});
+  const left = ox - s * 0.75, right = left + s * d.L, top = 90;
+  const dm = el('defs', {}, PL), mk = el('marker', {id:'ar2', viewBox:'0 0 10 10', refX:9, refY:5, markerWidth:6, markerHeight:6, orient:'auto-start-reverse'}, dm); el('path', {d:'M0 0L10 5L0 10z', fill:C.mute}, mk);
+  el('path', {d:`M${left} ${bottom + 46}H${right}`, stroke:C.mute, 'marker-start':'url(#ar2)', 'marker-end':'url(#ar2)'}, PL);
+  pt([(left + right) / 2, bottom + 66], `${f1(d.L)} in`, {fill:C.ink});
+  el('path', {d:`M${right + 22} ${top}V${bottom}`, stroke:C.mute, 'marker-start':'url(#ar2)', 'marker-end':'url(#ar2)'}, PL);
+  el('text', {x:right + 42, y:(top + bottom) / 2, fill:C.ink, 'font-size':12, 'text-anchor':'middle', transform:`rotate(-90 ${right + 42} ${(top + bottom) / 2})`}, PL, `${f1(d.Wd)} in`);
+  PL.setAttribute('viewBox', `0 0 760 ${Math.round(bottom + 86)}`);
+}
 
 // ---------- thermal ----------
-const cfm = $('#cfm'); const ut = () => { const v = +cfm.value, d = 1.76 * 295 / v; $('#cfmOut').textContent = `${v} CFM → +${d.toFixed(1)} °C over room · ${(25 + d).toFixed(1)} °C inside at 25 °C ${d > 10.4 ? '⚠ too little' : ''}`; }; cfm.oninput = ut; ut();
+const cfm = $('#cfm'); const ut = () => { const v = +cfm.value, dT = 1.76 * 295 / v; $('#cfmOut').textContent = `${v} CFM → +${dT.toFixed(1)} °C over room · ${(25 + dT).toFixed(1)} °C inside at 25 °C ${dT > 10.4 ? '⚠ too little' : ''}`; }; cfm.oninput = ut; ut();
 
 // ---------- BOM ----------
-const bom = [
+function bomRows(d){ return [
   ['POC','Projector','ViewSonic PS502W (also the final projector)','1','Amazon','$569.99','In cart'],
   ['POC','Tracing paper','18 in × 30 yd roll','1','Amazon','$9.99','In cart'],
   ['POC','Clear PET sheet','KINLINK 24 × 36 × ⅛ in, 2-pack','1','Amazon','$35.99','In cart'],
   ['POC','Test mirror','QEEYON 15.7 × 11.8 in, 2 mm','1','Amazon','$17.99','In cart'],
   ['POC','Mirror stand','Bamboo book stand, or books','1','Amazon','','To buy'],
   ['POC','Film samples','A4 dark grey + light grey','2','Amazon','','To buy'],
-  ['Final','Glass top','Low-iron tempered ¼ in, 38.375 × 34.375 in','1','Local glass shop','est. $150–275','To quote'],
+  ['Final','Glass top',`Low-iron tempered ¼ in, ${f2(d.glass[0]).replace(/0$/,'')} × ${f2(d.glass[1]).replace(/0$/,'')} in`,'1','Local glass shop',`est. $${d.glassCost[0]}–${d.glassCost[1]}`,'To quote'],
   ['Final','Screen film','Dark grey RP film, 60 × 78.7 in roll','1','Amazon','','To buy'],
-  ['Final','Mirror','First-surface 3 mm, 10 × 14 in','1','Specialist, custom cut','','To quote'],
-  ['Final','Plywood','¾ in Baltic birch, 60 × 60 in','2','Lumber yard','','To buy'],
-  ['Final','Cleat stock','¾ × ¾ in hardwood','12 ft','Hardware store','','To buy'],
-  ['Final','Mask vinyl','Matte black opaque, 24 in wide','6 ft','Sign supply','','To buy'],
+  ['Final','Mirror',`First-surface 3 mm, ${d.mSlope} × ${d.mW} in`,'1','Specialist, custom cut','','To quote'],
+  ['Final','Plywood','¾ in Baltic birch, 60 × 60 in',String(d.plySheets),'Lumber yard','','To buy'],
+  ['Final','Cleat stock','¾ × ¾ in hardwood',`${d.cleatFt} ft`,'Hardware store','','To buy'],
+  ['Final','Mask vinyl','Matte black opaque, 24 in wide',`${d.maskFt} ft`,'Sign supply','','To buy'],
   ['Final','Fans','120 mm, ≥ 50 CFM each, quiet','2','Amazon','','To buy'],
   ['Final','Fan power','12 V adapter + PWM controller','1','Amazon','','To buy'],
   ['Final','Filters & grilles','120 mm dust filters (2), grilles (4)','6','Amazon','','To buy'],
@@ -436,26 +549,59 @@ const bom = [
   ['Final','IR repeater','3.5 mm receiver + emitter','1','Amazon','','To buy'],
   ['Final','Hardware','Glides, bumpers, inserts, grommet, screws, glue, silicone','lot','Hardware store','','To buy'],
   ['Final','Finish','Flat black paint, exterior finish, edge banding','lot','Hardware store','','To buy'],
-];
+]; }
 const cls = {'In cart':'cart','To buy':'buy','To quote':'quote','Have':'have'};
-function drawBom(f){ const tb = $('#bomT tbody'); tb.innerHTML = ''; let n = 0, sum = 0;
-  bom.filter(r => f === 'all' || r[0] === f || (f === 'open' && r[6] !== 'Have')).forEach(r => { n++; const v = parseFloat((r[5].match(/^\$([\d.]+)/) || [])[1]); if (!isNaN(v)) sum += v;
+let bomF = 'all', D = DESIGNS[0];
+function drawBom(){ const tb = $('#bomT tbody'); tb.innerHTML = ''; let k = 0, sum = 0;
+  bomRows(D).filter(r => bomF === 'all' || r[0] === bomF || (bomF === 'open' && r[6] !== 'Have')).forEach(r => { k++; const v = parseFloat((r[5].match(/^\$([\d.]+)/) || [])[1]); if (!isNaN(v)) sum += v;
     const tr = document.createElement('tr'); tr.innerHTML = `<td><b>${r[1]}</b><div style="color:var(--mute);font-size:12px">${r[0] === 'POC' ? 'Proof of concept' : 'Final build'}</div></td><td>${r[2]}</td><td class="num">${r[3]}</td><td>${r[4]}</td><td class="num">${r[5] || '—'}</td><td><span class="pill ${cls[r[6]]}">${r[6]}</span></td>`; tb.appendChild(tr); });
-  $('#bomSum').textContent = `${n} items · priced so far $${sum.toFixed(2)} (excludes quotes and unpriced items)`; }
-$('#bomFilter').onclick = e => { const v = e.target.dataset.v; if (!v) return; [...e.currentTarget.children].forEach(b => b.classList.toggle('on', b === e.target)); drawBom(v); };
-drawBom('all');
+  $('#bomSum').textContent = `${k} items · priced so far $${sum.toFixed(2)} (excludes quotes and unpriced items)`; }
+$('#bomFilter').onclick = e => { const v = e.target.dataset.v; if (!v) return; [...e.currentTarget.children].forEach(b => b.classList.toggle('on', b === e.target)); bomF = v; drawBom(); };
 
 // ---------- tests ----------
-const tests = [
-  ['T1','Current rig (30° / 30°)','Lens 1.5 in from the mirror along the beam, back raised 4.6 in. Square corners, no corner cut by the 11.8 × 15.7 mirror.'],
-  ['T2','Baseline fold (54° / 18°)','Back 7.4 in above front edge, lens 3.5 in from mirror, paper 13.75 in above the axis point. Pass: 31.3 × 19.9 in, diagonals within ¼ in, no clipping.'],
-  ['T3','Ghost check','With the back-silvered test mirror, look for a faint offset copy of white text. Seeing one confirms first-surface is needed.'],
-  ['T4','Screen shade','In normal room light, from the main seat, compare tracing paper, dark grey and light grey samples. Pick the least hot spot and darkest blacks.'],
-  ['T5','Heat','2 h in a closed cardboard mock-up with fan holes. Pass: under 35 °C at the projector intake.'],
-];
 const saved = JSON.parse(localStorage.getItem('rpct-tests') || '{}'), ck = $('#checks');
-tests.forEach(t => { const d = document.createElement('label'); d.className = 'check' + (saved[t[0]] ? ' done' : ''); d.innerHTML = `<input type="checkbox" ${saved[t[0]] ? 'checked' : ''}><div class="t"><b>${t[0]} · ${t[1]}</b><span>${t[2]}</span></div>`;
-  d.querySelector('input').onchange = e => { saved[t[0]] = e.target.checked; d.classList.toggle('done', e.target.checked); localStorage.setItem('rpct-tests', JSON.stringify(saved)); }; ck.appendChild(d); });
+function drawTests(d){
+  const tests = [
+    ['T1','Current rig (30° / 30°)','Lens 1.5 in from the mirror along the beam, back raised 4.6 in. Square corners, no corner cut by the 11.8 × 15.7 mirror.'],
+    ['T2',`Baseline fold (${d.t}° / ${n(d.beta)}°)`,`Back ${f1(d.backRaise)} in above front edge, lens ${n(d.a)} in from mirror, paper ${n(d.toGlass)} in above the axis point. Pass: ${f1(d.pic.W)} × ${f1(d.pic.H)} in, diagonals within ¼ in, no clipping.`],
+    ['T3','Ghost check','With the back-silvered test mirror, look for a faint offset copy of white text. Seeing one confirms first-surface is needed.'],
+    ['T4','Screen shade','In normal room light, from the main seat, compare tracing paper, dark grey and light grey samples. Pick the least hot spot and darkest blacks.'],
+    ['T5','Heat','2 h in a closed cardboard mock-up with fan holes. Pass: under 35 °C at the projector intake.'],
+  ];
+  ck.innerHTML = '';
+  tests.forEach(t => { const lb = document.createElement('label'); lb.className = 'check' + (saved[t[0]] ? ' done' : ''); lb.innerHTML = `<input type="checkbox" ${saved[t[0]] ? 'checked' : ''}><div class="t"><b>${t[0]} · ${t[1]}</b><span>${t[2]}</span></div>`;
+    lb.querySelector('input').onchange = e => { saved[t[0]] = e.target.checked; lb.classList.toggle('done', e.target.checked); localStorage.setItem('rpct-tests', JSON.stringify(saved)); }; ck.appendChild(lb); });
+}
+
+// ---------- size options ----------
+const sel = $('#sizeSel'), menu = $('#menu'), burger = $('#burger');
+DESIGNS.forEach((d, i) => {
+  const o = document.createElement('option'); o.value = d.id; o.textContent = `${d.label} · ${d.pic.diag} in picture${i ? '' : ' (chosen)'}`; sel.appendChild(o);
+  const b = document.createElement('button'); b.dataset.id = d.id; b.setAttribute('role','menuitemradio'); b.innerHTML = `${d.label}${i ? '' : ' · chosen'}<small>${d.pic.diag} in picture · ${n(d.pic.W)} × ${n(d.pic.H)} in</small>`; b.onclick = () => { setSize(d.id); closeMenu(); }; $('#menuList').appendChild(b);
+  const tr = document.createElement('tr'); tr.dataset.id = d.id; tr.innerHTML = `<td><b>${d.label}</b>${i ? '' : ' <span class="pill have">chosen</span>'}</td><td class="num">${n(d.pic.W)} × ${n(d.pic.H)}</td><td class="num">${d.pic.diag} in</td><td class="num">${d.t}° / ${n(d.beta)}°</td><td>${d.layout === 'width' ? 'Across the width' : 'Along the length'}</td><td class="num">${d.mSlope} × ${d.mW}</td><td style="color:var(--mute)">${d.note}</td>`; tr.onclick = () => setSize(d.id); $('#cmpBody').appendChild(tr);
+});
+sel.onchange = () => setSize(sel.value);
+function closeMenu(){ menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+burger.onclick = e => { e.stopPropagation(); const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', String(o)); };
+document.addEventListener('click', e => { if (!menu.contains(e.target) && e.target !== burger) closeMenu(); });
+
+function setSize(id, quiet){
+  D = DESIGNS.find(x => x.id === id) || DESIGNS[0];
+  const T = texts(D);
+  document.querySelectorAll('[data-k]').forEach(e => { const v = T[e.dataset.k]; e.innerHTML = v || ''; if (e.classList.contains('callout')) e.classList.toggle('hidden', !v); });
+  sel.value = D.id;
+  [...$('#menuList').children].forEach(b => b.classList.toggle('on', b.dataset.id === D.id));
+  [...$('#cmpBody').children].forEach(r => r.classList.toggle('sel', r.dataset.id === D.id));
+  drawSide(D); drawPlan(D); drawBom(); drawTests(D);
+  tilt.value = D.t; upd();
+  const wide = D.layout === 'width', mv = $('#mv');
+  $('#mvWrap').classList.toggle('hidden', !wide); $('#mvNone').classList.toggle('hidden', wide);
+  if (wide) mv.setAttribute('scale', `${D.L / 40} 1 ${D.Wd / 36}`);
+  const q = new URLSearchParams(location.search); if (D.id === DESIGNS[0].id) q.delete('size'); else q.set('size', D.id);
+  history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+
+}
+setSize(new URLSearchParams(location.search).get('size') || DESIGNS[0].id, true);
 </script>
 </body>
 </html>
