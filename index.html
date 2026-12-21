@@ -167,6 +167,24 @@
 
 <main id="main">
 
+<section class="page" data-title="Specs" id="specs">
+  <h2>Fabrication drawings &amp; specifications</h2>
+  <p class="lead" id="spLead"></p>
+  <div class="spbar">
+    <button class="btn" id="spPrint">Print / save as PDF</button>
+    <div class="toc" id="spToc"></div>
+  </div>
+  <div id="sheets"></div>
+</section>
+
+<section class="page" data-title="Gallery" id="gallery">
+  <h2>Gallery</h2>
+  <p class="lead" data-k="gaLead"></p>
+  <div class="gal" id="galGrid"></div>
+  <div class="card hidden" id="galNone"><h4>Photos for this size are on the way</h4><p>Concept photos for this size are being made. Each one is checked against the spec (outline, picture size and position, fan panel) before it goes up.</p></div>
+  <p class="cap">AI-generated concept photos. Each tabletop was measured against the spec and redrawn so the picture size and position are exact for that size.</p>
+</section>
+
 <section class="page" data-title="Overview" id="overview">
   <h2>Overview</h2>
   <p class="lead" data-k="ovLead"></p>
@@ -197,14 +215,6 @@
   </div>
   <div class="card hidden" id="mvNone"><h4>No 3D model for this layout yet</h4><p data-k="mdNone"></p></div>
   <p class="cap" data-k="mdCap"></p>
-</section>
-
-<section class="page" data-title="Gallery" id="gallery">
-  <h2>Gallery</h2>
-  <p class="lead" data-k="gaLead"></p>
-  <div class="gal" id="galGrid"></div>
-  <div class="card hidden" id="galNone"><h4>Photos for this size are on the way</h4><p>Concept photos for this size are being made. Each one is checked against the spec (outline, picture size and position, fan panel) before it goes up.</p></div>
-  <p class="cap">AI-generated concept photos. Each tabletop was measured against the spec and redrawn so the picture size and position are exact for that size.</p>
 </section>
 
 <section class="page" data-title="Optics" id="optics">
@@ -260,16 +270,6 @@
   </div>
 </section>
 
-<section class="page" data-title="Specs" id="specs">
-  <h2>Fabrication drawings &amp; specifications</h2>
-  <p class="lead" id="spLead"></p>
-  <div class="spbar">
-    <button class="btn" id="spPrint">Print / save as PDF</button>
-    <div class="toc" id="spToc"></div>
-  </div>
-  <div id="sheets"></div>
-</section>
-
 <section class="page" data-title="Thermal" id="thermal">
   <h2>Thermal, power &amp; signal</h2>
   <p class="lead" data-k="thLead"></p>
@@ -309,6 +309,7 @@
   <h2>Change log</h2>
   <p class="lead">Newest first.</p>
   <div class="tablewrap"><table><thead><tr><th>Date</th><th>Change</th></tr></thead><tbody>
+    <tr><td class="num">2026-12-21</td><td>Tabs reordered: Specs first, Gallery second, then Overview and the rest. The site opens on the Specs sheets.</td></tr>
     <tr><td class="num">2026-12-21</td><td>New option in the size menu: <b>42 × 26 in TV under glass</b>. No projector: a 43 in 4K TV (LG 43UT8000 as the reference) lies face up ⅜ in under the glass, hung by its VESA mount from a plate on two bearers. 37.0 × 20.8 in picture (42.5 in diagonal) with 2.4–2.8 in borders, 16 in tall, about 109 lb. Every tab and every Specs sheet is computed for it (Optics becomes Section, Projector becomes TV, Mirror becomes Mount), and the checker rebuilds the screen height from the mount parts and checks the glass sag against the air gap. Gallery photos added.</td></tr>
     <tr><td class="num">2026-12-21</td><td>Two new options in the size menu. <b>40 × 40 two-level</b>: the 40 × 36 fold unchanged, glass raised to 19 in over a 36.7 × 23.3 in (43 in) picture, 16½ in shelf over the projector, riser wall ¼ in clear of the beam. <b>40 × 32 pointing up</b>: no mirror, projector on its back with the lens straight up, 36.8 × 23.4 in (44 in) picture, 33¼ in tall. Every tab, including the Specs sheets, is recomputed for both, and the checker re-traces both from their cut parts. Gallery photos added. Specs print one sheet per page again.</td></tr>
     <tr><td class="num">2026-12-21</td><td>Picture squaring step added. The fold gives a true rectangle only when the light reaches the glass at 90°; each 1° off makes the far edge about 2% longer or shorter than the near edge (0.6 in on the 40 × 36). The allowed tilt and mirror errors could add up to 2°, so the build now ends with a grid-pattern check: shim the mirror deck until the near and far edges match within ⅛ in.</td></tr>
