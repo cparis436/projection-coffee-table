@@ -72,6 +72,7 @@
   .kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--mute)}
   @media (max-width:640px){ main{padding:20px 16px 60px} .kpi{min-width:44%} }
 </style>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4/dist/model-viewer.min.js"></script>
 </head>
 <body>
 
@@ -109,6 +110,15 @@
     <div class="card"><h4>4 · Film under glass</h4><p>Dark grey rear-projection film on the underside of ¼ in low-iron tempered glass, black vinyl mask around it.</p></div>
   </div>
   <div class="callout"><b>Status of numbers.</b> Throw ratio is measured (0.552, test M1). The image offset (12.4% of picture height above the lens axis) is still ViewSonic's published figure until the edge heights are measured.</div>
+</section>
+
+<section class="page" data-title="3D model" id="model">
+  <h2>3D model</h2>
+  <p class="lead">Drag to turn it, scroll or pinch to zoom. Scaled to the real table: 40 × 36 × 16 in.</p>
+  <div class="figure" style="padding:0">
+    <model-viewer src="table.glb" alt="3D model of the rear-projection coffee table" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="2500" rotation-per-second="18deg" camera-orbit="35deg 62deg auto" shadow-intensity="0.8" exposure="1.05" environment-image="neutral" ar style="width:100%;height:62vh;min-height:380px;background:radial-gradient(circle at 50% 40%,#1d232b,#0b0d10);--poster-color:transparent"></model-viewer>
+  </div>
+  <p class="cap">Concept model only: made with Tripo AI from an exact-scale blockout rendered into a photo. Size and layout match the spec; the picture is about 2 in deeper than the real 19.85 in. <a href="table.glb" download>Download GLB</a> (9.8 MB, metres, Y up).</p>
 </section>
 
 <section class="page" data-title="Optics" id="optics">
