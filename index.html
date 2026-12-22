@@ -76,6 +76,30 @@
   .tip{position:fixed;pointer-events:none;background:#0f1318;border:1px solid var(--line);color:var(--ink);font-size:12px;padding:6px 9px;border-radius:8px;opacity:0;transition:opacity .12s;z-index:9;font-family:var(--mono)}
   .kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--mute)}
   @media (max-width:640px){ main{padding:20px 16px 60px} .kpi{min-width:44%} }
+  /* Assembly tab: picture-first instructions on white paper */
+  #asBody{color:#16191d}
+  .as-cover,.as-card,.as-step{background:#fff;color:#16191d;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .as-cover{display:grid;grid-template-columns:2fr 1fr;gap:10px;padding:18px 22px;margin:0 0 18px;align-items:center}
+  .as-big{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1} .as-kind{color:#59616b;margin:4px 0 14px;font-size:14px}
+  .as-card{padding:14px 18px;margin:0 0 18px} .as-card h4{margin:0 0 8px;color:#16191d;font-size:15px;letter-spacing:.02em}
+  .as-parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px 10px}
+  .as-part{text-align:center;font-size:13px} .as-part svg{width:100%;height:auto} .as-part b{font-size:15px} .as-part span{color:#59616b}
+  .as-hwrow{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:flex-end}
+  .as-hw{display:flex;flex-direction:column;align-items:center;font-size:11px;color:#59616b;max-width:96px;text-align:center;line-height:1.2}
+  .as-hw b{font-size:15px;color:#16191d;margin-top:2px} .as-hw svg{display:block}
+  .as-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:18px}
+  .as-step{padding:12px 16px 14px;display:flex;flex-direction:column}
+  .as-head{display:flex;gap:14px;align-items:flex-start;min-height:58px}
+  .as-no{font-size:44px;font-weight:800;line-height:.95;letter-spacing:-.04em;min-width:44px}
+  .as-need{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-end}
+  .as-tools{display:flex;flex-wrap:wrap;gap:4px;border:1.5px solid #16191d;border-radius:8px;padding:3px 6px}
+  .as-tool svg{display:block} .as-ppl{display:flex;align-items:flex-end;gap:2px;font-weight:800} .as-time{font-size:14px;align-self:center}
+  .as-pic{position:relative;flex:1} .as-svg{display:block;width:100%;height:auto;margin:4px 0}
+  .as-svg text{font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif}
+  .as-bubw{position:absolute;right:-4px;top:-6px;width:26%} .as-bub{width:100%;height:auto;display:block}
+  .as-note{position:absolute;left:0;bottom:4px;font-size:12px;font-weight:700;background:#fff;border:1.5px solid #16191d;border-radius:99px;padding:2px 10px}
+  .as-cap{margin:4px 0 0;font-size:13px;line-height:1.45;color:#2a3038}
+  @media (max-width:760px){ .as-cover{grid-template-columns:1fr} .as-grid{grid-template-columns:1fr} }
   /* Specs tab: drawing sheets on white paper */
   .spbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
   .btn{background:var(--panel2);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:14px;padding:8px 14px;border-radius:10px;cursor:pointer}
@@ -105,6 +129,10 @@
     html,body{background:#fff}
     header.hero,nav.tabs,footer,.pager,.spbar,#specs>h2,#specs>.lead,.tip{display:none!important}
     section.page{display:none!important} section#specs{display:block!important;animation:none}
+    body.pr-asm section#specs{display:none!important} body.pr-asm section#assembly{display:block!important;animation:none} body.pr-asm #assembly>h2,body.pr-asm #assembly>.lead{display:none!important}
+    .as-cover,.as-card,.as-step{box-shadow:none;border:1px solid #888;border-radius:0}
+    .as-grid{grid-template-columns:1fr 1fr;gap:8px} .as-step{break-inside:avoid;page-break-inside:avoid;font-size:11px;padding:6px 10px 8px} .as-cap{font-size:10px;line-height:1.3} .as-step .as-svg{max-height:2.2in;width:auto;max-width:100%;margin:0 auto} .as-head{min-height:0} .as-no{font-size:32px}
+    .as-cover{break-after:page} .as-card{break-inside:avoid} .as-card+.as-grid{break-before:page}
     main{padding:0;max-width:none}
     .sheet{box-shadow:none;border:1px solid #888;border-radius:0;margin:0;break-after:page;page-break-after:always;font-size:11px}
     .sheet:last-child{break-after:auto}
@@ -183,6 +211,13 @@
   <div class="gal" id="galGrid"></div>
   <div class="card hidden" id="galNone"><h4>Photos for this size are on the way</h4><p>Concept photos for this size are being made. Each one is checked against the spec (outline, picture size and position, fan panel) before it goes up.</p></div>
   <p class="cap">AI-generated concept photos. Each tabletop was measured against the spec and redrawn so the picture size and position are exact for that size.</p>
+</section>
+
+<section class="page" data-title="Assembly" id="assembly">
+  <h2>Assembly instructions</h2>
+  <p class="lead" id="asLead"></p>
+  <div class="spbar"><button class="btn" id="asPrint">Print / save as PDF</button></div>
+  <div id="asBody"></div>
 </section>
 
 <section class="page" data-title="Overview" id="overview">
@@ -309,6 +344,7 @@
   <h2>Change log</h2>
   <p class="lead">Newest first.</p>
   <div class="tablewrap"><table><thead><tr><th>Date</th><th>Change</th></tr></thead><tbody>
+    <tr><td class="num">2026-12-22</td><td>New <b>Assembly</b> tab: step-by-step picture instructions for each size, from cutting the holes to squaring the picture. Each step shows the parts going in, the screws and hardware with counts, the tools, and the critical sizes in red; angle checks get a detail bubble. Starts with a parts and hardware inventory, and prints as a booklet.</td></tr>
     <tr><td class="num">2026-12-22</td><td>New Specs sheets for the lumber yard, worked out for each size. <b>S-005 Lumber yard list</b>: sheet goods, solid wood and supplies to buy. <b>S-006 Cutting diagrams</b>: each sheet nested to scale, with the rip cuts for the yard to make. <b>S-007 Wood choices</b>: walnut, white oak, maple or all Baltic birch, with rough sheet costs and the all-birch layouts. The checker confirms every cut-list part is on a sheet exactly as often as needed, with no overlaps. Link straight to a sheet with <code>#sh-S-005</code>.</td></tr>
     <tr><td class="num">2026-12-21</td><td>Tabs reordered: Specs first, Gallery second, then Overview and the rest. The site opens on the Specs sheets.</td></tr>
     <tr><td class="num">2026-12-21</td><td>New option in the size menu: <b>42 × 26 in TV under glass</b>. No projector: a 43 in 4K TV (LG 43UT8000 as the reference) lies face up ⅜ in under the glass, hung by its VESA mount from a plate on two bearers. 37.0 × 20.8 in picture (42.5 in diagonal) with 2.4–2.8 in borders, 16 in tall, about 109 lb. Every tab and every Specs sheet is computed for it (Optics becomes Section, Projector becomes TV, Mirror becomes Mount), and the checker rebuilds the screen height from the mount parts and checks the glass sag against the air gap. Gallery photos added.</td></tr>
@@ -1940,6 +1976,570 @@ function drawSpecs(d){
 }
 $('#spToc').onclick = e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); document.getElementById(a.dataset.t).scrollIntoView({behavior: 'smooth', block: 'start'}); };
 $('#spPrint').onclick = () => window.print();
+// Assembly tab: picture-first, step-by-step build instructions, drawn for each size from d.fab.
+// A tiny line-art 3D renderer (convex solids, painter's order by separating planes), a part model
+// built from the same numbers as the shop drawings, and one step list per kind (mirror, direct, tv).
+const ASM = (() => {
+const T = 0.75;
+const V = {
+  add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+  mul: (a, s) => [a[0] * s, a[1] * s, a[2] * s], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+  cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+};
+V.norm = a => V.mul(a, 1 / (Math.hypot(a[0], a[1], a[2]) || 1));
+const F1 = v => (+v).toFixed(1);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+// ---------- solids ----------
+function solid(v, faces){
+  const c = V.mul(v.reduce(V.add, [0, 0, 0]), 1 / v.length);
+  const f = faces.map(ix0 => {
+    let ix = ix0, n = [0, 0, 0];
+    for (let i = 0; i < ix.length; i++){ const p = v[ix[i]], q = v[ix[(i + 1) % ix.length]];
+      n[0] += (p[1] - q[1]) * (p[2] + q[2]); n[1] += (p[2] - q[2]) * (p[0] + q[0]); n[2] += (p[0] - q[0]) * (p[1] + q[1]); }
+    n = V.norm(n);
+    const fc = V.mul(ix.map(i => v[i]).reduce(V.add, [0, 0, 0]), 1 / ix.length);
+    if (V.dot(n, V.sub(fc, c)) < 0){ n = V.mul(n, -1); ix = [...ix].reverse(); }
+    return {ix, n, d: V.dot(n, v[ix[0]])};
+  });
+  return {v, f, c};
+}
+// Extrude a convex 2D polygon (u, v) along a; map(u, v, a) -> [x, y, h].
+function prism(poly, map, a0, a1){
+  const n = poly.length, v = [...poly.map(p => map(p[0], p[1], a0)), ...poly.map(p => map(p[0], p[1], a1))];
+  const faces = [[...Array(n).keys()], [...Array(n).keys()].map(i => i + n)];
+  for (let i = 0; i < n; i++) faces.push([i, (i + 1) % n, n + (i + 1) % n, n + i]);
+  return solid(v, faces);
+}
+const XZ = (u, v, a) => [u, a, v], YZ = (u, v, a) => [a, u, v], XY = (u, v, a) => [u, v, a];
+const box = (x0, x1, y0, y1, h0, h1) => prism([[x0, h0], [x1, h0], [x1, h1], [x0, h1]], XZ, y0, y1);
+const ngon = (cu, cv, r, k = 14) => [...Array(k).keys()].map(i => [cu + r * Math.cos(2 * Math.PI * i / k), cv + r * Math.sin(2 * Math.PI * i / k)]);
+const cylH = (x, y, r, h0, h1) => prism(ngon(x, y, r), XY, h0, h1);
+const cylX = (y, h, r, x0, x1) => prism(ngon(y, h, r), YZ, x0, x1);
+const cylY = (x, h, r, y0, y1) => prism(ngon(x, h, r), XZ, y0, y1);
+// Board in a tilted (x, h) frame: origin o, along-slope unit u, normal unit n.
+const frame = (o, u, n, s0, s1, t0, t1, y0, y1) => {
+  const P = (s, t) => [o[0] + s * u[0] + t * n[0], o[1] + s * u[1] + t * n[1]];
+  return prism([P(s0, t0), P(s1, t0), P(s1, t1), P(s0, t1)], XZ, y0, y1);
+};
+const shift = (s, o) => ({v: s.v.map(p => V.add(p, o)), f: s.f.map(f => ({...f, d: f.d + V.dot(f.n, o)})), c: V.add(s.c, o)});
+// Decals: flat polygons on a face (holes, marks), drawn with their solid when the face is seen.
+const dec = (pts, n, st) => ({pts, n, st});
+const circ = (c, e1, e2, r, n, st, k = 22) => dec([...Array(k).keys()].map(i => { const a = 2 * Math.PI * i / k; return V.add(c, V.add(V.mul(e1, r * Math.cos(a)), V.mul(e2, r * Math.sin(a)))); }), n, st);
+const HOLE = 'fill="#2a2e34" stroke="#111" stroke-width=".9"';
+
+// ---------- part model ----------
+function model(d){
+  const F = d.fab, X = d.foldInt, Y = d.crossInt, wide = d.layout === 'width', WH = F.walls.h, st = F.walls.step, kind = d.kind || 'mirror';
+  const P = {};
+  const add = (key, mark, s, o = {}) => (P[key] = {key, mark, s: Array.isArray(s) ? s : [s], dec: o.dec || [], fill: o.fill || null, qty: o.qty});
+  const top = m => WH[m] - T, a = F.access, ex = 0.02;
+  const ex_ = [1, 0, 0], ey = [0, 1, 0], eh = [0, 0, 1];
+  // W1 with the access opening, both faces
+  const opening = x => dec([[x, a.y[0], a.hh[0]], [x, a.y[1], a.hh[0]], [x, a.y[1], a.hh[1]], [x, a.y[0], a.hh[1]]], [x < -T / 2 ? -1 : 1, 0, 0], HOLE);
+  const w1dec = [opening(-T - ex), opening(ex)];
+  const w2dec = F.intakes.flatMap(k => [circ([X + T + ex, k.y, k.h], ey, eh, k.hole / 2, [1, 0, 0], HOLE), circ([X - ex, k.y, k.h], ey, eh, k.hole / 2, [-1, 0, 0], HOLE)]);
+  const g = F.grommet;
+  const w4dec = [circ([g.x, Y + T + ex, g.h], ex_, eh, g.dia / 2, [0, 1, 0], HOLE), circ([g.x, Y - ex, g.h], ex_, eh, g.dia / 2, [0, -1, 0], HOLE)];
+  if (wide){
+    add('W1', 'W1', box(-T, 0, -T, Y + T, -T, top('W1')), {dec: w1dec});
+    add('W2', 'W2', box(X, X + T, -T, Y + T, -T, top('W2')), {dec: w2dec});
+    for (const [m, y0] of [['W3', -T], ['W4', Y]]) add(m, m, st ? [box(0, st.x, y0, y0 + T, -T, st.h - T), box(st.x, X, y0, y0 + T, -T, top(m))] : box(0, X, y0, y0 + T, -T, top(m)), {dec: m === 'W4' ? w4dec : []});
+  } else {
+    add('W1', 'W1', box(-T, 0, 0, Y, -T, top('W1')), {dec: w1dec});
+    add('W2', 'W2', box(X, X + T, 0, Y, -T, top('W2')), {dec: w2dec});
+    add('W3', 'W3', box(-T, X + T, -T, 0, -T, top('W3')));
+    add('W4', 'W4', box(-T, X + T, Y, Y + T, -T, top('W4')), {dec: w4dec});
+  }
+  const pk = [];
+  const pedge = (p0, p1, inw) => { const L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), k = Math.ceil(L / 8) + 1;
+    for (let i = 0; i < k; i++){ const t = (1.5 + (L - 3) * i / (k - 1)) / L, cx = p0[0] + (p1[0] - p0[0]) * t + inw[0], cy = p0[1] + (p1[1] - p0[1]) * t + inw[1];
+      const q = Math.abs(inw[0]) > 0 ? [[-0.6, -0.35], [0.6, -0.35], [0.6, 0.35], [-0.6, 0.35]] : [[-0.35, -0.6], [0.35, -0.6], [0.35, 0.6], [-0.35, 0.6]];
+      pk.push(dec(q.map(([a1, b1]) => [cx + a1, cy + b1, -T - ex]), [0, 0, -1], 'fill="#2a2e34" stroke="none"')); } };
+  pedge([0, 0], [X, 0], [0, 1.2]); pedge([0, Y], [X, Y], [0, -1.2]); pedge([0, 0], [0, Y], [1.2, 0]); pedge([X, 0], [X, Y], [-1.2, 0]);
+  add('B1', 'B1', box(0, X, 0, Y, -T, 0), {dec: pk});
+  // corner blocks
+  const cb = F.corner, s = cb[0];
+  [[0, 0], [0, Y - s], [X - s, 0], [X - s, Y - s]].forEach(([x, y], i) => {
+    const tall = st && x < X / 2 ? cb[3] : cb[2];
+    add('K' + i, st && x < X / 2 ? 'K2' : 'K1', box(x, x + s, y, y + s, 0, tall));
+  });
+  // glass cleats (and the two-level riser, shelf and shelf cleats)
+  const ct = F.cleats.top, c0 = ct - T;
+  if (st){
+    const r0 = F.riser.x[0], r1 = F.riser.x[1], sc = F.shelf.cleat_top;
+    add('W5', 'W5', box(r0, r1, 0, Y, F.riser.h[0], F.riser.h[1]));
+    add('C1a', 'C1', box(r1, r1 + T, 0, Y, c0, ct)); add('C1b', 'C1', box(X - T, X, 0, Y, c0, ct));
+    add('C2a', 'C2', box(r1 + T, X - T, 0, T, c0, ct)); add('C2b', 'C2', box(r1 + T, X - T, Y - T, Y, c0, ct));
+    add('C3a', 'C3', box(0, T, 0, Y, sc - T, sc)); add('C3b', 'C3', box(r0 - T, r0, 0, Y, sc - T, sc));
+    add('C4a', 'C4', box(T, r0 - T, 0, T, sc - T, sc)); add('C4b', 'C4', box(T, r0 - T, Y - T, Y, sc - T, sc));
+    add('H1', 'H1', box(0, r0, 0, Y, F.shelf.under, F.shelf.top));
+  } else if (wide){
+    add('C1a', 'C1', box(0, T, 0, Y, c0, ct)); add('C1b', 'C1', box(X - T, X, 0, Y, c0, ct));
+    add('C2a', 'C2', box(T, X - T, 0, T, c0, ct)); add('C2b', 'C2', box(T, X - T, Y - T, Y, c0, ct));
+  } else {
+    add('C1a', 'C1', box(0, X, 0, T, c0, ct)); add('C1b', 'C1', box(0, X, Y - T, Y, c0, ct));
+    add('C2a', 'C2', box(0, T, T, Y - T, c0, ct)); add('C2b', 'C2', box(X - T, X, T, Y - T, c0, ct));
+  }
+  // access panel, fans, inserts, intake filters, grommet, glides
+  const py = (a.y[0] + a.y[1]) / 2, ph = a.panel_h || [a.hh[0] - 1, a.hh[1] + 1];
+  add('P1', 'P1', box(-2 * T, -T, py - a.panel[0] / 2, py + a.panel[0] / 2, ph[0], ph[1]),
+    {dec: F.fans.flatMap(f => [circ([-2 * T - ex, f.y, f.h], ey, eh, f.hole / 2, [-1, 0, 0], HOLE), circ([-T + ex, f.y, f.h], ey, eh, f.hole / 2, [1, 0, 0], HOLE)])});
+  const fz = F.fan ? F.fan.size : 4.724, fd = F.fan ? F.fan.depth : 1;
+  F.fans.forEach((f, i) => add('FAN' + i, 'fan', box(-T, -T + fd, f.y - fz / 2, f.y + fz / 2, f.h - fz / 2, f.h + fz / 2), {fill: 'dark', dec: [circ([-T + fd + ex, f.y, f.h], ey, eh, 2.1, [1, 0, 0], 'fill="#55595f" stroke="#111" stroke-width=".8"')]}));
+  F.fans.forEach((f, i) => add('GRL' + i, 'grille', box(-2 * T - 0.18, -2 * T, f.y - fz / 2, f.y + fz / 2, f.h - fz / 2, f.h + fz / 2), {fill: 'dark',
+    dec: [1.1, 1.7, 2.2].map(r => circ([-2 * T - 0.18 - ex, f.y, f.h], ey, eh, r, [-1, 0, 0], 'fill="none" stroke="#bfc3c8" stroke-width=".8"'))}));
+  add('INS', 'insert', (a.inserts || []).map(([y, h]) => cylX(y, h, 0.3, -T - 0.06, -T + 0.4)), {fill: 'metal'});
+  F.intakes.forEach((k, i) => add('FIL' + i, 'filter', box(X + T, X + T + 0.45, k.y - fz / 2, k.y + fz / 2, k.h - fz / 2, k.h + fz / 2), {fill: 'dark',
+    dec: [1.1, 1.7, 2.2].map(r => circ([X + T + 0.45 + ex, k.y, k.h], ey, eh, r, [1, 0, 0], 'fill="none" stroke="#bfc3c8" stroke-width=".8"'))}));
+  add('GRM', 'grommet', cylY(g.x, g.h, 1.3, Y + T, Y + T + 0.15), {fill: 'dark', dec: [circ([g.x, Y + T + 0.15 + ex, g.h], ex_, eh, 0.85, [0, 1, 0], HOLE)]});
+  const gx = [-T + 1.5, X + T - 1.5], gy = wide || !st ? [-T + 1.5, Y + T - 1.5] : [1.5, Y - 1.5];
+  [0, 1, 2, 3].forEach(i => add('GL' + i, 'glide', cylH(gx[i >> 1], gy[i & 1], 0.5, -1, -T), {fill: 'dark'}));
+  // glass, with mask and film seen through it
+  const G = F.glass, gx0 = G.x0, gy0 = 0.0625, hg = F.hg, gt = hg + 0.25;
+  const gl = [gx0, gx0 + G.nominal[0]], gw = [gy0, gy0 + G.nominal[1]];
+  const R = (x0, x1, y0, y1, stl) => dec([[gx0 + x0, gy0 + y0, gt + ex], [gx0 + x1, gy0 + y0, gt + ex], [gx0 + x1, gy0 + y1, gt + ex], [gx0 + x0, gy0 + y1, gt + ex]], [0, 0, 1], stl);
+  const gdec = [...(G.masks || []).map(k => R(k.x[0], k.x[1], k.y[0], k.y[1], 'fill="#2a2d32" stroke="none"'))];
+  if (G.win) gdec.push(R(G.win.x0, G.win.x1, G.win.y0, G.win.y1, kind === 'tv' ? 'fill="#3d4652" stroke="#111" stroke-width=".6"' : 'fill="#5c636b" stroke="#111" stroke-width=".6"'));
+  add('GLS', 'glass', box(gl[0], gl[1], gw[0], gw[1], hg, gt), {fill: 'glass', dec: gdec});
+  // bumpers on the cleat tops
+  const bum = [];
+  const run = (p0, p1) => { const L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), k = Math.max(2, Math.ceil((L - 4) / 8) + 1);
+    for (let i = 0; i < k; i++){ const t = (2 + (L - 4) * i / (k - 1)) / L; bum.push(cylH(p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t, 0.19, ct, ct + 0.0625)); } };
+  const xa = st ? F.riser.x[1] + T / 2 : T / 2;
+  run([xa, 0], [xa, Y]); run([X - T / 2, 0], [X - T / 2, Y]); run([xa + T, T / 2], [X - T, T / 2]); run([xa + T, Y - T / 2], [X - T, Y - T / 2]);
+  add('BMP', 'bumper', bum, {fill: 'clear'});
+  // kind-specific
+  if (kind === 'mirror'){
+    const c = F.cradle, k = F.deck, gu = c.gusset, rb = k.rib, yc = d.yc;
+    add('R1', 'R1', prism([c.top_front, c.top_back, c.under_back, c.under_front], XZ, c.y[0], c.y[1]));
+    const lv = [c.lip_out_top[0] - c.lip_out_bot[0], c.lip_out_top[1] - c.lip_out_bot[1]];
+    add('R2', 'R2', prism([c.under_front, c.lip_out_bot, c.lip_out_top, [c.under_front[0] + lv[0], c.under_front[1] + lv[1]]], XZ, c.y[0], c.y[1]));
+    gu.y.forEach((y, i) => add('R3' + i, 'R3', prism([[gu.x0, 0], [gu.x1, 0], [gu.x1, gu.h_front], [gu.x0, gu.h_back]], XZ, y - T / 2, y + T / 2)));
+    rb.y.forEach((y, i) => add('M2' + i, 'M2', prism([[rb.x0, 0], [rb.x1, 0], [rb.x1, rb.h_high], [rb.x0, rb.h_low]], XZ, y - T / 2, y + T / 2)));
+    add('M1', 'M1', prism([k.under_low, k.under_high, k.top_high, k.top_low], XZ, k.y[0], k.y[1]));
+    const du = V.norm([k.top_high[0] - k.top_low[0], 0, k.top_high[1] - k.top_low[1]]), u2 = [du[0], du[2]], n2 = [-u2[1], u2[0]];
+    const mt = (k.mirror_low[0] - k.top_low[0]) * n2[0] + (k.mirror_low[1] - k.top_low[1]) * n2[1];
+    const ms = (k.mirror_low[0] - k.top_low[0]) * u2[0] + (k.mirror_low[1] - k.top_low[1]) * u2[1];
+    k.stops.y.forEach((y, i) => add('M3' + i, 'M3', frame(k.top_low, u2, n2, ms - 0.25, ms, 0, 0.25, y - 0.5, y + 0.5)));
+    add('MIR', 'mirror', frame(k.top_low, u2, n2, ms, ms + 10, 0, mt, yc - 7, yc + 7), {fill: 'mirror'});
+    const pu = V.norm([c.top_back[0] - c.top_front[0], 0, c.top_back[1] - c.top_front[1]]), pu2 = [pu[0], pu[2]];
+    let pn2 = [-pu2[1], pu2[0]]; if ((c.under_front[0] - c.top_front[0]) * pn2[0] + (c.under_front[1] - c.top_front[1]) * pn2[1] > 0) pn2 = [-pn2[0], -pn2[1]];
+    const pj = frame(c.top_front, pu2, pn2, 0, 9.21, 0, 4.5, yc - 6.1, yc + 6.1);
+    add('PRJ', 'projector', pj, {fill: 'dark', dec: [circ([c.top_front[0] + 1.6 * pn2[0] - 0.02 * pu2[0], yc, c.top_front[1] + 1.6 * pn2[1] - 0.02 * pu2[1]], ey, [pn2[0], 0, pn2[1]], 1.0, [-pu2[0], 0, -pu2[1]], 'fill="#9fb3c2" stroke="#111" stroke-width=".8"')]});
+  } else if (kind === 'direct'){
+    const S = F.stand, yc = d.yc, rh = S.rails.size[1];
+    S.rails.y.forEach((y, i) => add('S1' + i, 'S1', box(S.rails.x[0], S.rails.x[1], y - T / 2, y + T / 2, 0, rh)));
+    S.rails.y.forEach((y, i) => add('S3' + i, 'S3', box(S.stops.x[0], S.stops.x[1], y - S.stops.size[0] / 2, y + S.stops.size[0] / 2, rh, rh + S.stops.size[2])));
+    add('S2', 'S2', box(S.board.x[0], S.board.x[1], yc - S.board.size[0] / 2, yc + S.board.size[0] / 2, S.board.h[0], S.board.h[1]));
+    const x0 = S.board.x[1];
+    add('PRJ', 'projector', box(x0, x0 + 4.5, yc - 6.1, yc + 6.1, rh, rh + 9.21), {fill: 'dark', dec: [circ([S.lens_x, yc, rh + 9.21 + ex], ex_, ey, 1.0, [0, 0, 1], 'fill="#9fb3c2" stroke="#111" stroke-width=".8"')]});
+  } else {
+    const m = F.mount, be = m.bearers, bl = m.blocks, pl = m.plate;
+    be.x.forEach((bx, i) => { add('T2a' + i, 'T2', box(bx - bl.size[0] / 2, bx + bl.size[0] / 2, 0, bl.size[1], bl.h[0], bl.h[1])); add('T2b' + i, 'T2', box(bx - bl.size[0] / 2, bx + bl.size[0] / 2, Y - bl.size[1], Y, bl.h[0], bl.h[1])); });
+    be.x.forEach((bx, i) => add('T1' + i, 'T1', box(bx - T / 2, bx + T / 2, 0, Y, be.h[0], be.h[1])));
+    add('T3', 'T3', box(pl.x[0], pl.x[1], pl.y[0], pl.y[1], pl.h[0], pl.h[1]));
+    const xc = (pl.x[0] + pl.x[1]) / 2, yc2 = (pl.y[0] + pl.y[1]) / 2, v2 = m.vesa / 2;
+    add('SPC', 'spacer', [[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([a1, b1]) => cylH(xc + a1 * v2, yc2 + b1 * v2, 0.25, pl.h[1], m.back_h)), {fill: 'metal'});
+    const ac = m.active;
+    add('TV', 'TV', box(m.x[0], m.x[1], m.y[0], m.y[1], m.back_h, m.face_h), {fill: 'dark', dec: [dec([[ac.x[0], ac.y[0], m.face_h + ex], [ac.x[1], ac.y[0], m.face_h + ex], [ac.x[1], ac.y[1], m.face_h + ex], [ac.x[0], ac.y[1], m.face_h + ex]], [0, 0, 1], 'fill="#3d4652" stroke="#111" stroke-width=".6"')]});
+  }
+  return P;
+}
+
+// ---------- renderer ----------
+const FILL = {
+  wood: ['#ffffff', '#f1eee8', '#e2ddd3'], dark: ['#5d636b', '#4a4f57', '#3b4047'], metal: ['#e6e8ea', '#c9cdd2', '#b0b5bb'],
+  mirror: ['#d6e6ee', '#b9cbd4', '#a3b6c0'], glass: ['rgba(205,228,238,.35)', 'rgba(205,228,238,.3)', 'rgba(205,228,238,.3)'], clear: ['#eef6fb', '#dbe9f1', '#c9dbe6'],
+  bisc: ['#f4e3b5', '#e8d39b', '#dcc488'],
+};
+function hull(pts){
+  const p = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]), cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = [], up = [];
+  for (const q of p){ while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+  for (const q of p.reverse()){ while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+}
+const inHull = (h, q) => h.every((a, i) => { const b = h[(i + 1) % h.length]; return (b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0]) >= 0; });
+// order(A, B): -1 draw A first, 1 draw B first, 0 unknown
+function order(A, B, c){
+  for (const f of A.f){ const nc = V.dot(f.n, c); if (Math.abs(nc) < 1e-6) continue;
+    if (B.v.every(p => V.dot(f.n, p) >= f.d - 2e-3)) return nc > 0 ? -1 : 1; }
+  for (const f of B.f){ const nc = V.dot(f.n, c); if (Math.abs(nc) < 1e-6) continue;
+    if (A.v.every(p => V.dot(f.n, p) >= f.d - 2e-3)) return nc > 0 ? 1 : -1; }
+  return 0;
+}
+// items: [{k, off, tone: 'new' | 'old' | 'ghost', fill}], o: {az, el, W, H, arrows, dims, labels, extra, pad}
+function render(P, items, o = {}){
+  const az = (o.az ?? -35) * Math.PI / 180, el = (o.el ?? 30) * Math.PI / 180, W = o.W || 520, H = o.H || 340, pad = o.pad ?? 26;
+  const c = [Math.cos(el) * Math.cos(az), Math.cos(el) * Math.sin(az), Math.sin(el)], r = [-Math.sin(az), Math.cos(az), 0], u = V.cross(c, r);
+  const pr = p => [V.dot(p, r), -V.dot(p, u)];
+  const U = [];
+  for (const it of items){
+    const p = P[it.k]; if (!p) continue;
+    const off = it.off || [0, 0, 0], xf = o.flip ? q => [o.flip - q[0], q[1], -q[2]] : q => q, xn = o.flip ? q => [-q[0], q[1], -q[2]] : q => q;
+    p.s.forEach((s0, j) => { const s1 = o.flip ? solid(s0.v.map(xf), s0.f.map(f => f.ix)) : s0;
+      U.push({s: shift(s1, off), p, it, off, dec: j === 0 ? p.dec.map(dd => ({...dd, n: xn(dd.n), pts: dd.pts.map(q => V.add(xf(q), off))})) : [], first: j === 0}); });
+  }
+  // bounds
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  const grow = q => { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); };
+  U.filter(e => !o.fit || o.fit.includes(e.p.key)).forEach(e => e.s.v.forEach(q => grow(pr(q))));
+  (o.dims || []).forEach(dm => [dm.a, dm.b].forEach(q => grow(pr(V.add(q, dm.off)))));
+  const sc = Math.min((W - 2 * pad) / (x1 - x0 || 1), (H - 2 * pad) / (y1 - y0 || 1)) * (o.zoom || 1);
+  const ox = (W - sc * (x0 + x1)) / 2, oy = (H - sc * (y0 + y1)) / 2;
+  const S = q => { const a = pr(q); return [ox + sc * a[0], oy + sc * a[1]]; };
+  const pts = a => a.map(q => F1(q[0]) + ',' + F1(q[1])).join(' ');
+  U.forEach(e => { e.p2 = e.s.v.map(S); e.bb = [Math.min(...e.p2.map(q => q[0])), Math.max(...e.p2.map(q => q[0])), Math.min(...e.p2.map(q => q[1])), Math.max(...e.p2.map(q => q[1]))]; e.depth = V.dot(e.s.c, c); });
+  // painter's order: separating planes, then depth
+  const ghosts = U.filter(e => e.it.tone === 'ghost'), solids = U.filter(e => e.it.tone !== 'ghost'), N = solids.length;
+  const adj = solids.map(() => []), indeg = new Array(N).fill(0);
+  for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++){
+    const A = solids[i], B = solids[j];
+    if (A.bb[1] < B.bb[0] || B.bb[1] < A.bb[0] || A.bb[3] < B.bb[2] || B.bb[3] < A.bb[2]) continue;
+    let rr = order(A.s, B.s, c); if (!rr) rr = A.depth < B.depth ? -1 : 1;
+    if (rr < 0){ adj[i].push(j); indeg[j]++; } else { adj[j].push(i); indeg[i]++; }
+  }
+  const done = new Array(N).fill(false), seq = [];
+  while (seq.length < N){
+    let pick = -1;
+    for (let i = 0; i < N; i++) if (!done[i] && !indeg[i] && (pick < 0 || solids[i].depth < solids[pick].depth)) pick = i;
+    if (pick < 0) for (let i = 0; i < N; i++) if (!done[i] && (pick < 0 || solids[i].depth < solids[pick].depth)) pick = i;
+    done[pick] = true; seq.push(solids[pick]); adj[pick].forEach(j => indeg[j]--);
+  }
+  const shade = (n, fill) => { const t = FILL[fill || 'wood']; if (n[2] > 0.55) return t[0]; return V.dot(n, r) > 0 ? t[1] : t[2]; };
+  let out = '';
+  for (const e of ghosts) for (const f of e.s.f) if (V.dot(f.n, c) > 1e-6) out += `<polygon points="${pts(f.ix.map(i => e.p2[i]))}" fill="none" stroke="#b9bec5" stroke-width=".8" stroke-dasharray="4 3" stroke-linejoin="round"/>`;
+  for (const e of seq){
+    const tone = e.it.tone || 'old', fill = e.it.fill || e.p.fill;
+    const sk = tone === 'new' ? 'stroke="#111" stroke-width="1.35"' : 'stroke="#7b828b" stroke-width=".85"';
+    for (const f of e.s.f) if (V.dot(f.n, c) > 1e-6) out += `<polygon points="${pts(f.ix.map(i => e.p2[i]))}" fill="${shade(f.n, fill)}" ${sk} stroke-linejoin="round"/>`;
+    for (const dd of e.dec) if (V.dot(dd.n, c) > 1e-6) out += `<polygon points="${pts(dd.pts.map(S))}" ${dd.st}/>`;
+    if (e.it.paint) for (const f of e.s.f) if (V.dot(f.n, c) > 1e-6 && e.it.paint(f.n)) out += `<polygon points="${pts(f.ix.map(i => e.p2[i]))}" fill="#2f3237" ${sk} stroke-linejoin="round"/>`;
+  }
+  // motion arrows for moved parts: from the edge of the moved part to where it goes
+  const arrow = (a, b, st = 'stroke="#111"') => {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy); if (L < 8) return '';
+    const ux = dx / L, uy = dy / L, h = 9;
+    return `<line x1="${F1(a[0])}" y1="${F1(a[1])}" x2="${F1(b[0] - ux * h)}" y2="${F1(b[1] - uy * h)}" ${st} stroke-width="1.2" stroke-dasharray="5 3.5"/>` +
+      `<polygon points="${pts([b, [b[0] - ux * h - uy * 4.5, b[1] - uy * h + ux * 4.5], [b[0] - ux * h + uy * 4.5, b[1] - uy * h - ux * 4.5]])}" fill="#111"/>`;
+  };
+  for (const e of U.filter(e => e.first && e.it.arrow !== false && e.off && Math.hypot(...e.off) > 0.5)){
+    const all = U.filter(q => q.it === e.it), hp = hull(all.flatMap(q => q.p2));
+    const ctr = V.mul(all.map(q => q.s.c).reduce(V.add, [0, 0, 0]), 1 / all.length);
+    const b = S(V.sub(ctr, e.off)), a0 = S(ctr);
+    let t0 = 0; for (let t = 0; t <= 1; t += 0.02){ if (!inHull(hp, [a0[0] + (b[0] - a0[0]) * t, a0[1] + (b[1] - a0[1]) * t])) { t0 = t; break; } }
+    const a = [a0[0] + (b[0] - a0[0]) * t0, a0[1] + (b[1] - a0[1]) * t0];
+    const tb = e.it.arrowTo ?? 0.82;
+    out += arrow(a, [a[0] + (b[0] - a[0]) * tb, a[1] + (b[1] - a[1]) * tb]);
+  }
+  for (const ar of o.arrows || []) out += arrow(S(ar[0]), S(ar[1]));
+  // dimensions
+  for (const dm of o.dims || []){
+    const col = dm.crit ? '#b3261e' : '#1d4e89', a = S(dm.a), b = S(dm.b), a2 = S(V.add(dm.a, dm.off)), b2 = S(V.add(dm.b, dm.off));
+    const dx = b2[0] - a2[0], dy = b2[1] - a2[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, h = 7;
+    out += `<g stroke="${col}" stroke-width="1"><line x1="${F1(a[0])}" y1="${F1(a[1])}" x2="${F1(a2[0])}" y2="${F1(a2[1])}" stroke-width=".7"/><line x1="${F1(b[0])}" y1="${F1(b[1])}" x2="${F1(b2[0])}" y2="${F1(b2[1])}" stroke-width=".7"/><line x1="${F1(a2[0])}" y1="${F1(a2[1])}" x2="${F1(b2[0])}" y2="${F1(b2[1])}"/></g>` +
+      `<polygon points="${pts([a2, [a2[0] + ux * h - uy * 3, a2[1] + uy * h + ux * 3], [a2[0] + ux * h + uy * 3, a2[1] + uy * h - ux * 3]])}" fill="${col}"/>` +
+      `<polygon points="${pts([b2, [b2[0] - ux * h - uy * 3, b2[1] - uy * h + ux * 3], [b2[0] - ux * h + uy * 3, b2[1] - uy * h - ux * 3]])}" fill="${col}"/>`;
+    const m = [(a2[0] + b2[0]) / 2 + (dm.tx || 0), (a2[1] + b2[1]) / 2 + (dm.ty || 0)], tw = 7.2 * dm.t.length + 8;
+    out += `<rect x="${F1(m[0] - tw / 2)}" y="${F1(m[1] - 9)}" width="${F1(tw)}" height="17" rx="3" fill="#fff" stroke="${col}" stroke-width=".8"/><text x="${F1(m[0])}" y="${F1(m[1] + 4)}" text-anchor="middle" font-size="12" font-weight="700" fill="${col}">${esc(dm.t)}</text>`;
+  }
+  // part labels: [3D anchor, text, dx, dy]
+  for (const lb of o.labels || []){
+    const a = S(lb[0]), q = [a[0] + (lb[2] || 0), a[1] + (lb[3] || 0)], tw = 7.6 * lb[1].length + 10;
+    if (Math.hypot(lb[2] || 0, lb[3] || 0) > 14) out += `<line x1="${F1(a[0])}" y1="${F1(a[1])}" x2="${F1(q[0])}" y2="${F1(q[1])}" stroke="#111" stroke-width=".8"/><circle cx="${F1(a[0])}" cy="${F1(a[1])}" r="2" fill="#111"/>`;
+    out += `<rect x="${F1(q[0] - tw / 2)}" y="${F1(q[1] - 10)}" width="${F1(tw)}" height="19" rx="9.5" fill="#fff" stroke="#111" stroke-width="1.1"/><text x="${F1(q[0])}" y="${F1(q[1] + 4.5)}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#111">${esc(lb[1])}</text>`;
+  }
+  if (o.extra) out += o.extra(S);
+  return `<svg viewBox="0 0 ${W} ${H}" overflow="hidden" class="as-svg" role="img" aria-label="${esc(o.alt || 'assembly drawing')}">${out}</svg>`;
+}
+
+// ---------- icons (40 x 40) ----------
+const IC = (body, w = 40, h = 40) => `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+const TOOL = {
+  drill: IC('<path d="M6 12h20l4 3v6l-4 3H17l-2 12H9l2-12H6z"/><path d="M30 18h6"/><path d="M12 12V9h8v3"/>'),
+  jig: IC('<rect x="5" y="14" width="30" height="16" rx="2"/><path d="M12 30l8-16M22 30l8-16"/><path d="M5 34h30"/>'),
+  joiner: IC('<rect x="4" y="12" width="26" height="16" rx="3"/><path d="M30 16h6v8h-6"/><path d="M8 12V8h10v4"/><ellipse cx="17" cy="20" rx="6" ry="3" stroke-dasharray="2 1.6"/>'),
+  clamp: IC('<path d="M8 5v30M8 6h22v6M8 34h18"/><path d="M26 34V22"/><path d="M22 22h8"/><path d="M30 12v4h-6"/>'),
+  glue: IC('<path d="M13 36h14V18l-3-4h-8l-3 4z"/><path d="M18 14V7h4v7"/><path d="M20 7V3"/><path d="M16 26h8"/>'),
+  clock: IC('<circle cx="20" cy="20" r="14"/><path d="M20 10v10l7 4"/>'),
+  iron: IC('<path d="M4 30h28c2 0 4-2 4-4 0-6-6-12-16-12H12l-8 16z"/><path d="M16 14v-4h12"/><path d="M8 34h24" stroke-dasharray="3 2"/>'),
+  roller: IC('<rect x="6" y="6" width="24" height="9" rx="3"/><path d="M30 10h4v9H19v6"/><rect x="16" y="25" width="6" height="11" rx="1.5"/>'),
+  brush: IC('<path d="M10 4h12v12H10z"/><path d="M10 16l-2 8h16l-2-8"/><path d="M16 24v12"/><path d="M12 8h8"/>'),
+  tape: IC('<rect x="4" y="8" width="24" height="22" rx="6"/><circle cx="16" cy="19" r="4"/><path d="M28 26h9v4h-9"/>'),
+  square: IC('<path d="M6 6h6v22h22v6H6z"/><path d="M12 12h2M12 18h2M12 24h2M18 28v2M24 28v2"/>'),
+  angle: IC('<rect x="6" y="10" width="28" height="20" rx="3"/><rect x="10" y="14" width="20" height="8" rx="1"/><path d="M12 26h4M20 26h8"/>'),
+  level: IC('<rect x="3" y="15" width="34" height="10" rx="2"/><rect x="15" y="17" width="10" height="6" rx="3"/><circle cx="20" cy="20" r="1.2" fill="#111"/>'),
+  holesaw: IC('<path d="M10 12h20v18H10z"/><path d="M10 30l2 4 2-4 2 4 2-4 2 4 2-4 2 4 2-4 2 4 2-4"/><path d="M20 12V4"/>'),
+  jigsaw: IC('<path d="M8 10h22c2 0 3 2 2 4l-4 8H8z"/><path d="M14 22v12"/><path d="M12 10V6h8v4"/>'),
+  screwdriver: IC('<path d="M8 32l10-10"/><rect x="18" y="8" width="8" height="18" rx="3" transform="rotate(45 22 17)"/>'),
+  gloves: IC('<path d="M12 36V18l-3-6c-1-2 2-3 3-1l3 5V6c0-2 3-2 3 0v10V4c0-2 3-2 3 0v12V6c0-2 3-2 3 0v12-6c0-2 3-2 3 0v14c0 6-4 10-10 10z"/>'),
+  sander: IC('<path d="M5 26h30v6H5z"/><path d="M10 26c0-8 4-12 10-12s10 4 10 12"/><path d="M14 14l-4-6h10"/>'),
+  lifter: IC('<path d="M6 30c0-6 6-8 14-8s14 2 14 8z"/><path d="M14 22v-8h12v8"/><path d="M12 14h16"/>'),
+  knife: IC('<path d="M4 30L28 10l6 2-22 20z"/><path d="M28 10l4-4"/>'),
+  flip: IC('<path d="M8 22a12 12 0 0 1 22-7"/><path d="M30 8v7h-7"/><path d="M32 18a12 12 0 0 1-22 7"/><path d="M10 32v-7h7"/>'),
+};
+const TOOLNAME = {drill: 'Drill-driver', jig: 'Pocket-hole jig', joiner: 'Biscuit joiner', clamp: 'Clamps', glue: 'Wood glue', clock: 'Wait', iron: 'Household iron', roller: 'Small roller', brush: 'Brush or rag', tape: 'Tape measure', square: 'Square', angle: 'Digital angle gauge', level: 'Level', holesaw: 'Hole saw', jigsaw: 'Jigsaw', screwdriver: 'Screwdriver', gloves: 'Gloves', sander: 'Sander', lifter: 'Suction lifters', knife: 'Craft knife'};
+// hardware drawn roughly to scale (16 px per inch)
+const hwDraw = {
+  screw: (L) => { const p = 16, l = L * p; return IC(`<path d="M6 8h12M8 8l4 4 4-4"/><path d="M12 12v${F1(l - 6)}l-2 0 2 6 2-6h-2"/>${[...Array(Math.floor((l - 8) / 4)).keys()].map(i => `<path d="M9 ${F1(15 + i * 4)}l6 2" stroke-width="1"/>`).join('')}`, 24, Math.max(40, l + 16)); },
+  pocket: (L) => { const p = 16, l = L * p; return IC(`<path d="M4 9h16M6 9c0-3 12-3 12 0"/><path d="M12 9v${F1(l - 3)}l-2 0 2 5 2-5h-2"/>${[...Array(Math.floor((l - 6) / 4)).keys()].map(i => `<path d="M9 ${F1(14 + i * 4)}l6 2" stroke-width="1"/>`).join('')}`, 24, Math.max(40, l + 16)); },
+  machine: (L) => { const p = 16, l = L * p; return IC(`<path d="M5 10c0-5 14-5 14 0z"/><path d="M8 10h8v${F1(l)}H8z"/>${[...Array(Math.floor(l / 3)).keys()].map(i => `<path d="M8 ${F1(12 + i * 3)}h8" stroke-width=".8"/>`).join('')}`, 24, Math.max(40, l + 16)); },
+  biscuit: () => IC('<ellipse cx="22" cy="20" rx="17" ry="8"/><path d="M10 17l3 6M16 15l3 9M22 14l3 10M28 15l3 9" stroke-width=".9"/>', 44, 40),
+  insert: () => IC('<path d="M8 8h12v26H8z"/><path d="M8 12h12M8 16h12M8 20h12M8 24h12M8 28h12" stroke-width=".9"/><path d="M11 6h6v4h-6z"/>', 28, 40),
+  bumper: () => IC('<path d="M6 26c0-8 20-8 20 0z" fill="#eef6fb"/><path d="M4 26h24"/>', 32, 40),
+  glide: () => IC('<path d="M6 30h24l-3-6H9z"/><path d="M18 24V8"/><path d="M15 12l6 2M15 16l6 2M15 20l6 2" stroke-width=".9"/>', 36, 40),
+  dowel: () => IC('<rect x="10" y="4" width="8" height="32" rx="2"/><path d="M12 6v28M16 6v28" stroke-width=".8"/>', 28, 40),
+  grommet: () => IC('<circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="9"/><path d="M14 20h12" stroke-width="2.4"/>'),
+  strap: () => IC('<path d="M4 16h32v8H4z"/><path d="M20 16v8" stroke-dasharray="1.5 1.5"/>'),
+  silicone: () => IC('<path d="M8 30h22V14H8z"/><path d="M30 20l8-2v4z"/><path d="M4 22h4"/><circle cx="14" cy="36" r="2" fill="#111"/><circle cx="22" cy="36" r="2" fill="#111"/>', 42, 40),
+  fan: () => IC('<rect x="5" y="5" width="30" height="30" rx="3"/><circle cx="20" cy="20" r="11"/><circle cx="20" cy="20" r="3"/><path d="M20 9c4 3 4 6 0 8M31 20c-3 4-6 4-8 0M20 31c-4-3-4-6 0-8M9 20c3-4 6-4 8 0" stroke-width="1"/>'),
+  grille: () => IC('<circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="9"/><circle cx="20" cy="20" r="4"/><path d="M6 20h28M20 6v28" stroke-width=".9"/>'),
+  filter: () => IC('<rect x="5" y="5" width="30" height="30" rx="3"/><path d="M9 12h22M9 17h22M9 22h22M9 27h22" stroke-width=".9" stroke-dasharray="2 1.5"/>'),
+  spacer: () => IC('<rect x="12" y="10" width="10" height="18" rx="2"/><path d="M17 4v34" stroke-width="1"/>', 34, 40),
+  tape2: () => IC('<rect x="6" y="10" width="28" height="20" rx="10"/><circle cx="20" cy="20" r="5"/>'),
+};
+const HW = (icon, n, label, L) => ({icon, n, label, L});
+function hwRow(list){
+  return list.filter(Boolean).map(h => `<div class="as-hw">${hwDraw[h.icon](h.L)}<b>${h.n}×</b><span>${esc(h.label)}</span></div>`).join('');
+}
+const toolRow = list => list.map(t => `<span class="as-tool" title="${TOOLNAME[t] || t}">${TOOL[t]}</span>`).join('');
+const people = n => `<span class="as-ppl" title="${n} people">${IC([...Array(n).keys()].map(i => `<circle cx="${12 + i * 16}" cy="9" r="4"/><path d="M${5 + i * 16} 36V22c0-5 3-7 7-7s7 2 7 7v14"/>`).join(''), 16 * n + 8, 40)}<b>${n}</b></span>`;
+// detail bubble: a board at an angle, with the gauge reading
+function bubbleAngle(deg, cap){
+  const a = deg * Math.PI / 180, L = 70, ox = 28, oy = 92, bx = ox + L * Math.cos(a), by = oy - L * Math.sin(a), ar = 32;
+  return `<svg viewBox="0 0 150 130" class="as-bub"><circle cx="75" cy="65" r="62" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <line x1="18" y1="${oy}" x2="132" y2="${oy}" stroke="#111" stroke-width="1.4"/>
+  <polygon points="${ox},${oy} ${F1(bx)},${F1(by)} ${F1(bx - 5 * Math.sin(a))},${F1(by - 5 * Math.cos(a))} ${F1(ox - 5 * Math.sin(a))},${F1(oy - 5 * Math.cos(a))}" fill="#f1eee8" stroke="#111" stroke-width="1.3"/>
+  <path d="M${ox + ar} ${oy} A${ar} ${ar} 0 0 0 ${F1(ox + ar * Math.cos(a))} ${F1(oy - ar * Math.sin(a))}" fill="none" stroke="#b3261e" stroke-width="1.6"/>
+  <text x="${F1(ox + ar + 10)}" y="${oy - 8}" font-size="15" font-weight="800" fill="#b3261e">${deg}°</text>
+  <rect x="52" y="100" width="46" height="18" rx="3" fill="#fff" stroke="#111"/><text x="75" y="113" text-anchor="middle" font-size="11" font-weight="700">${(+deg).toFixed(1)}°</text>
+  ${cap ? `<text x="75" y="30" text-anchor="middle" font-size="10" fill="#59616b">${esc(cap)}</text>` : ''}</svg>`;
+}
+function bubbleNo(svgInner){ return `<svg viewBox="0 0 150 130" class="as-bub"><circle cx="75" cy="65" r="62" fill="#fff" stroke="#111" stroke-width="1.6"/>${svgInner}</svg>`; }
+const noMark = `<path d="M110 22l26 26M136 22l-26 26" stroke="#b3261e" stroke-width="4" stroke-linecap="round"/>`;
+const okMark = `<path d="M110 36l9 10 17-22" stroke="#1f7a3a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+// ---------- hardware counts ----------
+const along = L => Math.max(2, Math.ceil((L - 2) / 6) + 1);   // screws 1 in from each end, 6 in or closer
+function counts(d, P){
+  const F = d.fab, kind = d.kind || 'mirror', st = F.walls.step;
+  const e = [F.bottom[0], F.bottom[0], F.bottom[1], F.bottom[1]], pocket = e.reduce((s, x) => s + Math.ceil(x / 8) + 1, 0);
+  const cleat = ['C1a', 'C1b', 'C2a', 'C2b', 'C3a', 'C3b', 'C4a', 'C4b'].filter(k => P[k]).reduce((s, k) => { const b = P[k].s[0].v, L = Math.max(...[0, 1].map(i => Math.max(...b.map(q => q[i])) - Math.min(...b.map(q => q[i])))); return s + along(L); }, 0);
+  const c = {pocket, biscuit: 12, cleat, corner: 4 * 4, base: kind === 'mirror' ? 2 * (F.cradle.gusset.qty + F.deck.rib.qty) : kind === 'direct' ? 2 * 2 + 3 : 0,
+    plate: kind === 'mirror' ? 4 : 0, deck: kind === 'mirror' ? 2 * F.deck.rib.qty : 0, riser: st ? 4 : 0, blocks: kind === 'tv' ? 8 : 0, bearer: kind === 'tv' ? 4 : 0};
+  c.wood = c.cleat + c.corner + c.base + c.plate + c.deck + c.riser + c.blocks;
+  return c;
+}
+
+// ---------- steps ----------
+function build(d){
+  const P = model(d), F = d.fab, kind = d.kind || 'mirror', X = d.foldInt, Y = d.crossInt, st = F.walls.step, C = counts(d, P), wide = d.layout === 'width';
+  const IN_ = v => IN(v, 16), IN32 = v => IN(v, 32);
+  const walls = ['W1', 'W2', 'W3', 'W4'], keys = pre => Object.keys(P).filter(k => k.startsWith(pre));
+  const carcass = ['B1', ...walls];
+  const blocks = keys('K'), cleats = ['C1a', 'C1b', 'C2a', 'C2b'], glides = keys('GL').filter(k => k !== 'GLS');
+  const shelf = st ? ['W5', 'C3a', 'C3b', 'C4a', 'C4b'] : [];
+  const hi = F.walls.h.W2 - T;   // wall top above datum C
+  const S = [];
+  let built = [];
+  const VIEW_IN = {az: -38, el: 34}, VIEW_OUT = {az: 216, el: 28};
+  // A step: o.add = [[key, offset]], o.hide = built parts drawn as ghosts, o.only = draw just these
+  const step = o => {
+    const items = [];
+    const show = o.only || built;
+    show.forEach(k => items.push({k, tone: (o.hide || []).includes(k) ? 'ghost' : 'old', paint: o.paint && o.paint[k]}));
+    (o.add || []).forEach(([k, off, x]) => items.push({k, off, tone: 'new', ...(x || {})}));
+    S.push({...o, svg: render(P, items, {...VIEW_IN, ...o.view, dims: o.dims, labels: o.labels, arrows: o.arrows, extra: o.extra, fit: o.fit, flip: o.flip, alt: o.cap})});
+    if (!o.only) (o.add || []).forEach(([k]) => built.push(k));
+  };
+  const up = z => [0, 0, z];
+  // near walls (W2 and W3), and the cleats and blocks on them, drawn as ghosts when looking inside
+  const near = k => { const v = P[k].s.flatMap(q => q.v); return Math.min(...v.map(q => q[1])) < 0.8 || Math.max(...v.map(q => q[0])) > X - 0.05; };
+  const cutK = () => [...new Set(['W2', 'W3', ...built.filter(k => /^(C\d|K)/.test(k) && near(k))])];
+  const mid = (k, dz = 0) => { const v = P[k].s.flatMap(s => s.v); return [0, 1, 2].map(i => (Math.min(...v.map(q => q[i])) + Math.max(...v.map(q => q[i]))) / 2 + (i === 2 ? dz : 0)); };
+
+  // 1 · holes
+  const holeCap = [`W1: ${IN_(F.access.w)} × ${IN_(F.access.h)} opening for the access panel`, `W2: two ${IN_(F.intakes[0].hole)} intake holes`, `W4: one ${IN_(F.grommet.dia)} cord hole`, `P1: two ${IN_(F.fans[0].hole)} fan holes`].join(' · ');
+  S.push({cap: `Cut the holes before anything is glued. ${holeCap}. Positions on sheets A-201, A-202 and A-501.`, tools: ['tape', 'square', 'drill', 'holesaw', 'jigsaw'],
+    svg: render(P, [{k: 'W1', tone: 'new', off: [0, 0, 0]}, {k: 'P1', tone: 'new', off: [-9, 0, 0]}, {k: 'W2', tone: 'new', off: [-X + 10, 0, 0]}, {k: 'W4', tone: 'new', off: [0, 12, 0]}],
+      {az: 215, el: 22, labels: [[mid('W1', 9), 'W1', 0, -16], [V.add(mid('P1', 7), [-9, 0, 0]), 'P1', 0, -14], [V.add(mid('W2', 9), [-X + 10, 0, 0]), 'W2', 0, -16], [V.add(mid('W4', 9), [0, 12, 0]), 'W4', 0, -16]], alt: 'holes'})});
+  // 2 · edge band + paint inside
+  const insideK = {...Object.fromEntries(walls.map(k => [k, null]))};
+  S.push({cap: `Iron edge banding onto the wall tops${st ? ', the riser top and the shelf front' : ''} and the edges of P1; trim flush. Then paint the inside faces${kind === 'tv' ? ', the bearers, blocks and plate' : `, the bottom's top face and every part inside`} flat black. Keep paint off glue joints and the outside.`,
+    tools: ['iron', 'knife', 'sander', 'roller'],
+    svg: render(P, [{k: 'W2', tone: 'new', paint: n => n[0] < -0.5}, {k: 'B1', tone: 'new', off: [0, 0, -3], paint: n => n[2] > 0.5, arrow: false}],
+      {...VIEW_IN, el: 30, labels: [[[X + T, Y / 2, hi + 0.1], 'edge band', 40, -22], [[X, Y * 0.3, hi / 2], 'flat black', -60, 10]], alt: 'edge band and paint'})});
+  // 3 · parts fixed to the bottom before the box goes together
+  if (kind === 'mirror'){
+    const g = F.cradle.gusset, r = F.deck.rib;
+    step({only: ['B1'], add: [...keys('R3').map(k => [k, up(5)]), ...keys('M2').map(k => [k, up(5)])],
+      cap: `Glue the cradle gussets R3 and the deck ribs M2 to the bottom B1, then screw up through B1 into each (2 screws apiece). Measure x from B1's edge that meets W1 (datum A); the red sizes set the optics.`,
+      hw: [HW('screw', C.base, '#8 × 1¼"', 1.25)], tools: ['tape', 'square', 'glue', 'drill'],
+      dims: [{a: [0, 0, 0], b: [g.x0, 0, 0], off: [0, -5, 0], t: IN32(g.x0), crit: true}, {a: [0, 0, 0], b: [r.x0, 0, 0], off: [0, -9.5, 0], t: IN32(r.x0), crit: true}],
+      labels: [[mid('R30', 5), 'R3 2×', -10, -20], [mid('M21', 5), 'M2 3×', 10, -24], [mid('B1'), 'B1', 30, 30]], view: {az: -50, el: 36}});
+  } else if (kind === 'direct'){
+    const sd = F.stand;
+    step({only: ['B1'], add: [...keys('S1').map(k => [k, up(5)]), ['S2', up(5)], ...keys('S3').map(k => [k, up(9)])],
+      cap: `Glue the rails S1 (on edge) and the back board S2 to the bottom B1 and screw up through B1 into each. Glue the stops S3 on the rails. The red sizes set the lens position.`,
+      hw: [HW('screw', C.base, '#8 × 1¼"', 1.25)], tools: ['tape', 'square', 'glue', 'drill'],
+      dims: [{a: [0, 0, 0], b: [sd.board.x[1], 0, 0], off: [0, -5, 0], t: IN32(sd.board.x[1]), crit: true}, {a: [0, 0, 0], b: [sd.stops.x[0], 0, 0], off: [0, -9.5, 0], t: IN32(sd.stops.x[0]), crit: true}],
+      labels: [[mid('S10', 5), 'S1 2×', -10, -24], [mid('S2', 5), 'S2', -26, -14], [mid('S30', 9), 'S3 2×', 20, -16], [mid('B1'), 'B1', 30, 30]], view: {az: -50, el: 36}});
+  }
+  // 4 · pocket holes
+  S.push({cap: `Turn B1 over and drill pocket holes along all four edges of its underside, 8 in apart or closer, ${C.pocket} in all.`, tools: ['flip', 'jig', 'drill'],
+    svg: render(P, [{k: 'B1', tone: 'new'}], {az: -40, el: 34, flip: X, alt: 'pocket holes'})});
+  // 5 · glue-up
+  const biscuits = [];
+  const bh = [0.18, 0.5, 0.82].map(f => -T + (F.walls.h.W1 - 1.5) * f + 0.75);
+  const out = 9;
+  const wallOff = wide ? {W1: [-out, 0, 0], W2: [out, 0, 0], W3: [0, -out, 0], W4: [0, out, 0]} : {W3: [0, -out, 0], W4: [0, out, 0], W1: [-out, 0, 0], W2: [out, 0, 0]};
+  step({add: [['B1', [0, 0, 0], {tone: 'old'}], ...walls.map(k => [k, wallOff[k]])], hide: [],
+    cap: `Dry-fit first. Then glue the biscuit slots and the edges of B1, fit ${wide ? 'the end walls W3 and W4 between the long walls W1 and W2' : 'the end walls W1 and W2 between the long walls W3 and W4'}, with B1 inside, flush with the bottom edges. Clamp square and leave 1 hour.`,
+    hw: [HW('biscuit', 12, '#20 biscuit')], tools: ['joiner', 'glue', 'clamp', 'square', 'clock'],
+    labels: walls.map(k => [V.add(mid(k, 5), wallOff[k]), k, 0, -14]), view: {az: -38, el: 38}});
+  S[S.length - 1].note = '3 biscuits in every corner';
+  // 6 · flip: pocket screws + glides
+  step({add: glides.map(k => [k, up(4)]), only: [...built], view: {az: -40, el: 32}, flip: X,
+    cap: `Turn the box over onto a blanket. Drive the ${C.pocket} pocket screws into the walls, then screw a glide under each corner, 1½ in in from both faces.`,
+    hw: [HW('pocket', C.pocket, '1¼" pocket screw', 1.25), HW('glide', 4, 'glide')], tools: ['flip', 'drill']});
+  glides.forEach(k => built.push(k));
+  // 7 · corner blocks
+  step({add: blocks.map(k => [k, up(hi * 0.9)]), hide: cutK(), cap: `Glue and screw a corner block into each inside corner, standing on B1 (2 screws into each wall).`,
+    hw: [HW('screw', C.corner, '#8 × 1¼"', 1.25)], tools: ['glue', 'drill'], labels: [[mid(blocks[0], hi * 0.9 + F.corner[2] / 2), st ? 'K1 2× · K2 2×' : 'K1 4×', 30, -10]]});
+  // 7b · two-level: riser, shelf cleats
+  if (st){
+    step({add: [['W5', up(6)], ['C3a', up(4)], ['C3b', up(4)], ['C4a', up(4)], ['C4b', up(4)]], hide: cutK(),
+      cap: `Fit the riser W5 between the end walls, outer face ${IN32(F.riser.x[0])} from W1, top flush with the tall wall tops; screw through its ends from inside. Then glue and screw the shelf cleats, tops ${IN32(F.shelf.cleat_top)} above B1.`,
+      hw: [HW('screw', C.riser + along(F.shelf.cleats.long.len) * 2 + along(F.shelf.cleats.end.len) * 2, '#8 × 1¼"', 1.25)], tools: ['tape', 'level', 'glue', 'drill'],
+      dims: [{a: [0, Y, F.riser.h[1]], b: [F.riser.x[0], Y, F.riser.h[1]], off: [0, 5, 0], t: IN32(F.riser.x[0]), crit: true}],
+      labels: [[mid('W5', 6), 'W5', 0, -18], [mid('C3a', 4), 'C3 2×', -24, -12], [mid('C4a', 4), 'C4 2×', 10, -18]]});
+  }
+  // 8 · glass cleats
+  const cl = st ? cleats : cleats;
+  step({add: cl.map(k => [k, up(4)]), hide: cutK(),
+    cap: `Glue and screw the glass cleats to the walls, tops ${IN32(F.cleats.top)} above B1 and level all round (screws 6 in apart, 1 in from the ends).`,
+    hw: [HW('screw', C.cleat - (st ? along(F.shelf.cleats.long.len) * 2 + along(F.shelf.cleats.end.len) * 2 : 0), '#8 × 1¼"', 1.25)], tools: ['tape', 'level', 'glue', 'drill'],
+    dims: [{a: [X - 0.4, Y, 0], b: [X - 0.4, Y, F.cleats.top], off: [0, 4, 0], t: IN32(F.cleats.top), crit: true}],
+    labels: [[mid('C1a', 4), 'C1 2×', -20, -14], [mid('C2a', 4), 'C2 2×', 16, -16]]});
+  // 9 · kind-specific inside parts
+  if (kind === 'mirror'){
+    step({add: [['R1', [3, 0, 7]], ['R2', [6, 0, 7]]], hide: cutK(), fit: ['R1', 'R2', 'R30', 'R31', 'M1', 'M20', 'M22', 'K0', 'MIR'], view: {az: -50, el: 30, zoom: 0.8},
+      cap: `Glue the lip R2 to R1's front edge, standing ¾ in above its top face. Set R1 on the gussets and screw down into them (2 per gusset, no glue). Check the plate with a gauge zeroed on B1: shim, don't re-cut.`,
+      hw: [HW('screw', C.plate, '#8 × 1¼"', 1.25)], tools: ['glue', 'drill', 'angle'], bubble: bubbleAngle(d.t, 'projector cradle R1'),
+      labels: [[V.add(mid('R1'), [3, 0, 7]), 'R1', -18, -16], [V.add(mid('R2'), [6, 0, 7]), 'R2', 16, -10]]});
+    step({add: [['M1', up(6)], ...keys('M3').map(k => [k, up(9)])], hide: cutK(), fit: ['R1', 'R2', 'R30', 'R31', 'M1', 'M20', 'M22', 'K0', 'MIR'], view: {az: -50, el: 30, zoom: 0.8},
+      cap: `Lay the deck M1 on the ribs and screw down into them (2 per rib, no glue, so it can be shimmed). Glue the two stops M3 on its low edge.`,
+      hw: [HW('screw', C.deck, '#8 × 1¼"', 1.25)], tools: ['drill', 'glue', 'angle'], bubble: bubbleAngle(+(+d.beta).toFixed(1), 'mirror deck M1'),
+      labels: [[mid('M1', 6), 'M1', 24, -18], [mid('M30', 9), 'M3 2×', -24, -12]]});
+  } else if (kind === 'tv'){
+    const m = F.mount;
+    step({add: keys('T2').map(k => [k, [0, P[k].s[0].c[1] < Y / 2 ? -0 : 0, 6]]), hide: cutK(),
+      cap: `Glue and screw the four bearer blocks T2 to the inside of the end walls, tops ${IN32(m.blocks.h[1])} above B1, centred ${m.bearers.x.map(IN32).join(' and ')} from W1. The two under each bearer must be level with each other.`,
+      hw: [HW('screw', C.blocks, '#8 × 1¼"', 1.25)], tools: ['tape', 'level', 'glue', 'drill'],
+      dims: [{a: [m.bearers.x[1], Y, 0], b: [m.bearers.x[1], Y, m.blocks.h[1]], off: [0, 3, 0], t: IN32(m.blocks.h[1]), crit: true}],
+      labels: [[V.add(mid('T2b1'), [0, 0, 6]), 'T2 4×', 20, -12]]});
+    step({add: keys('T1').map(k => [k, up(7)]), hide: cutK(),
+      cap: `Set the bearers T1 on edge on the blocks, ends against the end walls; one #8 × 2 in screw down through each end into its block. Drill two ¼ in dowel holes in each bearer top for the plate.`,
+      hw: [HW('screw', C.bearer, '#8 × 2"', 2), HW('dowel', 4, '¼ × 1¼" dowel')], tools: ['drill'],
+      labels: [[V.add(mid('T10'), [0, 0, 7]), 'T1 2×', -20, -14]]});
+  }
+  // 10 · finish outside
+  step({add: [], view: VIEW_OUT, cap: `Band the four vertical corner edges, sand to 180–220, and finish the outside: oil or polyurethane for your wood (S-007).`, tools: ['iron', 'sander', 'brush', 'clock']});
+  // 11 · access panel parts
+  step({add: [['INS', [-3, 0, 0]]], view: VIEW_OUT, cap: `Drive six threaded inserts into W1 around the opening.`, hw: [HW('insert', 6, '¼-20 insert')], tools: ['drill', 'screwdriver'],
+    labels: [[V.add(mid('INS'), [-3, 0, 0]), '6×', 0, -40]]});
+  S.push({cap: `Fit the two fans to the inside face of P1, blowing out, and the grilles outside (8 long screws through grille, panel and fan).`,
+    hw: [HW('fan', 2, '120 mm fan'), HW('grille', 2, 'grille'), HW('screw', 8, '#6 × 1¾"', 1.75)], tools: ['screwdriver'],
+    svg: render(P, [{k: 'P1', tone: 'new'}, ...keys('FAN').map(k => ({k, tone: 'new', off: [5, 0, 9]})), ...keys('GRL').map(k => ({k, tone: 'new', off: [-4, 0, 0]}))],
+      {az: 200, el: 26, labels: [[V.add(mid('FAN0'), [5, 0, 12]), 'fan 2×', 0, -16], [V.add(mid('GRL1'), [-3, 0, 3]), 'grille 2×', 0, -26]], alt: 'fans'})});
+  step({add: [...keys('FIL').map(k => [k, [5, 0, 0]]), ['GRM', [0, 4, 0]]], view: {az: 40, el: 24},
+    cap: `Fit the two intake filters over the holes in W2 and the grommet in W4's cord hole.`, hw: [HW('filter', 2, '120 mm filter'), HW('grommet', 1, '2" grommet')], tools: ['screwdriver'],
+    labels: [[V.add(mid('FIL0'), [5, 0, 3]), 'filter 2×', 0, -24], [V.add(mid('GRM'), [0, 4, 2]), 'grommet', 0, -22]]});
+  // 12 · optics / TV
+  if (kind === 'mirror'){
+    step({add: [['MIR', up(7)]], hide: cutK(), fit: ['R1', 'R2', 'R30', 'R31', 'M1', 'M20', 'M22', 'K0', 'MIR'], view: {az: -50, el: 32, zoom: 0.8},
+      cap: `Wear gloves and never touch the mirror's face. Put three pea-sized dots of neutral-cure silicone on M1, lay the mirror on them against the stops, coated side up. Peel its film last.`,
+      hw: [HW('silicone', 3, 'dots of silicone')], tools: ['gloves'],
+      bubble: bubbleNo(`<rect x="38" y="60" width="74" height="10" fill="#d6e6ee" stroke="#111" stroke-width="1.3"/><path d="M60 38c4-6 12-6 14 0l2 18h-18z" fill="#fff" stroke="#111" stroke-width="1.3"/>${noMark}<text x="75" y="96" text-anchor="middle" font-size="11" fill="#59616b">never touch the face</text>`),
+      labels: [[mid('MIR', 7), 'mirror', 30, -16]]});
+    step({add: [['PRJ', [3.5, 0, 6]]], hide: cutK(), fit: ['R1', 'R2', 'R30', 'R31', 'M1', 'M20', 'M22', 'K0', 'MIR'], view: {az: -50, el: 32, zoom: 0.8},
+      cap: `Set the projector on the cradle, nose down against the lip R2, centred. Strap it through R1's slots. Run power and HDMI out through the grommet.`,
+      hw: [HW('strap', 1, 'hook-and-loop strap')], labels: [[V.add(mid('PRJ'), [3.5, 0, 6]), 'projector', 0, -40]]});
+  } else if (kind === 'direct'){
+    step({add: [['PRJ', up(9)]], hide: cutK(), view: {az: -50, el: 32},
+      cap: `Stand the projector on its back on the rails, lens up, feet against S2 and its top face toward the stops. Strap it through S2's slots. Check the lens is level both ways.`,
+      hw: [HW('strap', 1, 'hook-and-loop strap')], tools: ['level'], labels: [[V.add(mid('PRJ'), [0, 0, 9]), 'projector', 0, -40]]});
+  } else {
+    const m = F.mount;
+    S.push({cap: `Lay the TV face down on a blanket. Drill the plate T3 for the TV's VESA holes, marked from the TV itself, and fix it with the four 1 in spacers and M6 screws.`,
+      hw: [HW('spacer', 4, '1" spacer'), HW('machine', 4, m.spacer.screw.split(' (')[0], 1.75)], tools: ['tape', 'drill', 'screwdriver'],
+      svg: render(P, [{k: 'TV', tone: 'old'}, {k: 'SPC', tone: 'new', off: up(2.5)}, {k: 'T3', tone: 'new', off: up(6)}], {az: -38, el: 32, labels: [[V.add(mid('T3'), up(6)), 'T3', 30, -10], [V.add(mid('SPC'), up(2.5)), 'spacer 4×', -40, 10]], alt: 'TV plate'})});
+    step({add: [['TV', up(10)], ['T3', up(10)], ['SPC', up(10)]], hide: cutK(), cap: `With a helper, lower the TV and plate onto the bearers, dowels into the plate. The screen must sit ⅜ in below a straightedge across the cleats at all four corners: shim between block and bearer, don't re-cut. Cables out through the grommet.`,
+      tools: ['lifter'], people: 2, labels: [[V.add(mid('TV'), up(10)), 'TV', 0, -30]]});
+  }
+  // 13 · access panel on
+  step({add: [['P1', [-4, 0, 0]], ...keys('FAN').map(k => [k, [-4, 0, 0], {arrow: false}]), ...keys('GRL').map(k => [k, [-4, 0, 0], {arrow: false}])], view: VIEW_OUT,
+    cap: `Plug in the fans, then screw P1 over the opening with six button-head screws and finish washers.`, hw: [HW('machine', 6, '¼-20 × 1¼"', 1.25)], tools: ['screwdriver'],
+    labels: [[V.add(mid('P1'), [-4, 0, 0]), 'P1', 0, -36]]});
+  // 14 · glass
+  const filmTxt = kind === 'tv' ? 'Apply the mask vinyl to the glass underside after a test fit (sheet S-003).' : 'Apply the mask and then the screen film to the glass underside, wet, as on S-003.';
+  step({add: [['BMP', up(2)], ['GLS', up(10)], ...(st ? [['H1', up(8)]] : [])], view: {az: -38, el: 34},
+    cap: `Measure the opening and order the glass (S-003). Stick a clear bumper on the cleats every 8 in. ${filmTxt} Lower the glass in with two people and suction lifters.${st ? ' Lay the shelf H1 on its cleats.' : ''}`,
+    hw: [HW('bumper', F.bumpers, 'clear bumper')], tools: ['tape', 'gloves', 'lifter'], people: 2, labels: [[V.add(mid('GLS'), up(10)), 'glass', 0, -30], ...(st ? [[V.add(mid('H1'), up(8)), 'H1', 0, -24]] : [])]});
+  // 15 · square the picture (projectors)
+  if (kind !== 'tv'){
+    const W = d.pic.W, H = d.pic.H;
+    S.push({cap: kind === 'mirror' ? `Project a full-screen grid. Measure the near and far picture edges: if the far edge is longer, shim under the deck's high end; if shorter, its low end. Stop when they match within ⅛ in.` : `Project a full-screen grid. Measure the near and far picture edges: shim under the rail ends until they match within ⅛ in.`,
+      tools: ['tape', 'angle'],
+      svg: `<svg viewBox="0 0 520 300" class="as-svg"><rect x="70" y="40" width="380" height="${F1(380 * H / W)}" fill="#fff" stroke="#111" stroke-width="1.6"/>
+        ${[...Array(9).keys()].map(i => `<line x1="${F1(70 + 38 * (i + 1))}" y1="40" x2="${F1(70 + 38 * (i + 1))}" y2="${F1(40 + 380 * H / W)}" stroke="#9aa1a9" stroke-width=".8"/>`).join('')}
+        ${[...Array(5).keys()].map(i => `<line x1="70" y1="${F1(40 + 380 * H / W * (i + 1) / 6)}" x2="450" y2="${F1(40 + 380 * H / W * (i + 1) / 6)}" stroke="#9aa1a9" stroke-width=".8"/>`).join('')}
+        <g stroke="#b3261e" stroke-width="1.3"><line x1="70" y1="26" x2="450" y2="26"/><line x1="70" y1="${F1(54 + 380 * H / W)}" x2="450" y2="${F1(54 + 380 * H / W)}"/></g>
+        <text x="260" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#b3261e">${IN(W, 8)}</text><text x="260" y="${F1(70 + 380 * H / W)}" text-anchor="middle" font-size="13" font-weight="800" fill="#b3261e">${IN(W, 8)}</text>
+        <text x="472" y="${F1(48 + 190 * H / W)}" font-size="22" font-weight="800">=</text></svg>`});
+  }
+  return {S, P, C};
+}
+
+// ---------- page ----------
+function inventory(d, P, C){
+  const kind = d.kind || 'mirror', F = d.fab;
+  const marks = {};
+  Object.values(P).forEach(p => { if (/^[A-Z]\d$/.test(p.mark)) (marks[p.mark] = marks[p.mark] || []).push(p); });
+  const order_ = ['W1', 'W2', 'W3', 'W4', 'W5', 'B1', 'H1', 'P1', 'K1', 'K2', 'C1', 'C2', 'C3', 'C4', 'R1', 'R2', 'R3', 'M1', 'M2', 'M3', 'S1', 'S2', 'S3', 'T1', 'T2', 'T3'];
+  const parts = order_.filter(m => marks[m]).map(m => {
+    const p = marks[m][0], item = [{k: p.key, tone: 'new'}];
+    return `<div class="as-part">${render(P, item, {az: -38, el: 28, W: 150, H: 96, pad: 10})}<div><b>${m}</b> <span>${marks[m].length}×</span></div></div>`;
+  }).join('');
+  const hw = [HW('biscuit', 12, '#20 biscuit'), HW('pocket', C.pocket, '1¼" pocket screw', 1.25), HW('screw', C.wood, '#8 × 1¼" wood screw', 1.25),
+    kind === 'tv' ? HW('screw', 4, '#8 × 2"', 2) : null, HW('insert', 6, '¼-20 insert'), HW('machine', 6, '¼-20 × 1¼" button head', 1.25), HW('screw', 8, '#6 × 1¾" fan screw', 1.75),
+    HW('glide', 4, 'glide'), HW('bumper', F.bumpers, 'clear bumper'), kind === 'tv' ? HW('dowel', 4, '¼" dowel') : null, kind === 'tv' ? HW('spacer', 4, '1" spacer') : null,
+    HW('fan', 2, '120 mm fan'), HW('grille', 2, 'grille'), HW('filter', 2, 'intake filter'), HW('grommet', 1, '2" grommet'), kind !== 'tv' ? HW('strap', 1, 'strap') : null];
+  return {parts, hw: hwRow(hw)};
+}
+function draw(d){
+  const host = document.getElementById('asBody'); if (!host) return;
+  const {S, P, C} = build(d), inv = inventory(d, P, C), kind = d.kind || 'mirror';
+  const all = ['B1', 'W1', 'W2', 'W3', 'W4', ...Object.keys(P).filter(k => /^(K|C\d|W5|H1|R\d|M\d|S\d|T\d|SPC|TV|PRJ|MIR|FAN|GRL|INS|FIL|GRM|GL\d|P1|BMP)/.test(k)), 'GLS'];
+  const cover = render(P, [...new Set(all)].map(k => ({k, tone: 'new'})), {az: -36, el: 30, W: 620, H: 380, pad: 20, alt: 'finished table'});
+  const tools = [...new Set(S.flatMap(s => s.tools || []))].filter(t => !['clock', 'flip'].includes(t));
+  document.getElementById('asLead').innerHTML = `Step-by-step pictures for the ${d.L} × ${d.Wd} × ${hIn(d.Ht)} in ${kind === 'tv' ? 'TV' : ''} table, worked out for this size from the shop drawings. Part letters match the cut list (Specs, S-001); <span style="color:#b3261e;font-weight:700">red</span> sizes set the picture, so measure those twice.`;
+  host.innerHTML = `
+  <div class="as-cover"><div class="as-cv">${cover}</div><div class="as-cvside"><div class="as-big">${d.L} × ${d.Wd}</div><div class="as-kind">${esc(d.label)}</div>
+    <div class="as-need">${people(2)}<span class="as-tool">${TOOL.clock}</span><b class="as-time">2 weekends</b></div>
+    <div class="as-tools">${toolRow(tools)}</div></div></div>
+  <div class="as-card"><h4>Parts</h4><div class="as-parts">${inv.parts}</div></div>
+  <div class="as-card"><h4>Hardware</h4><div class="as-hwrow">${inv.hw}</div></div>
+  <div class="as-grid">${S.map((s, i) => `<div class="as-step"><div class="as-head"><div class="as-no">${i + 1}</div>
+    <div class="as-need">${s.hw ? hwRow(s.hw) : ''}${s.people ? people(s.people) : ''}${s.tools ? `<div class="as-tools">${toolRow(s.tools)}</div>` : ''}</div></div>
+    <div class="as-pic">${s.svg}${s.bubble ? `<div class="as-bubw">${s.bubble}</div>` : ''}${s.note ? `<div class="as-note">${esc(s.note)}</div>` : ''}</div>
+    <p class="as-cap">${s.cap}</p></div>`).join('')}</div>`;
+}
+return {draw, build, model};
+})();
+document.getElementById('asPrint').onclick = () => window.print();
+addEventListener('beforeprint', () => document.body.classList.toggle('pr-asm', document.getElementById('assembly').classList.contains('on')));
 
 function drawGallery(d){
   const g = GALLERY[d.id] || [], grid = $('#galGrid');
@@ -1958,7 +2558,7 @@ function setSize(id, quiet){
   pages.forEach((p, i) => { const t = TABS[p.id]; if (t) { p.dataset.title = t[tvk ? 1 : 0]; tabs.children[i].textContent = p.dataset.title; } }); pager();
   $('#beamToggle').classList.toggle('hidden', tvk); $('#foldRule').classList.toggle('hidden', tvk);
   HEAT = tvk ? 100 : 295; ut();
-  drawSide(D); drawPlan(D); drawBom(); drawTests(D); drawGallery(D); drawSpecs(D);
+  drawSide(D); drawPlan(D); drawBom(); drawTests(D); drawGallery(D); drawSpecs(D); ASM.draw(D);
   tilt.value = D.kind === 'mirror' ? D.t : 54; upd();
   const wide = D.layout === 'width' && D.kind === 'mirror' && !D.step, mv = $('#mv');
   $('#mvWrap').classList.toggle('hidden', !wide); $('#mvNone').classList.toggle('hidden', wide);
