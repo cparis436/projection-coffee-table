@@ -138,6 +138,7 @@
     .sheet:last-child{break-after:auto}
     .sheet{zoom:.9} .sheet.two,.sheet.dense{zoom:.74} .sheet.long{zoom:.7}
     .sheet svg{max-height:5.6in} .sheet.two svg{max-height:3.2in} .sheet.dense svg{max-height:3.0in}
+    .sheet .tw.ins th,.sheet .tw.ins td{padding:2px 8px} .sheet:has(.tw.ins) svg{max-height:5.0in}
   }
 </style>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4/dist/model-viewer.min.js"></script>
@@ -344,7 +345,7 @@
   <h2>Change log</h2>
   <p class="lead">Newest first.</p>
   <div class="tablewrap"><table><thead><tr><th>Date</th><th>Change</th></tr></thead><tbody>
-    <tr><td class="num">2026-12-25</td><td><b>40 × 40 two-level is now the chosen design.</b> It opens first and heads the size menu; 40 × 36 stays as an option. The header photo now shows the two-level table. Section sheet A-301 now gives the inside sizes: 38½ × 38½ in wall to wall, 17¾ in from the inside floor to the underside of the glass, and 14¾ in to the underside of the shelf.</td></tr>
+    <tr><td class="num">2026-12-25</td><td><b>40 × 40 two-level is now the chosen design.</b> It opens first and heads the size menu; 40 × 36 stays as an option. The header photo now shows the two-level table. Plan sheet A-101 and section sheet A-301 now open with an inside-sizes table, every size measured from inside face to inside face. Shelf section: 38½ × 12¼ in, 14¾ in from the inside floor to the underside of the shelf. Glass section: 38½ × 25½ in, 17¾ in to the underside of the glass. Glass opening: 38½ × 25½ in, for 38⅜ × 25⅜ in glass. Both drawings also show these as dimensions.</td></tr>
     <tr><td class="num">2026-12-22</td><td>New <b>Assembly</b> tab: step-by-step picture instructions for each size, from cutting the holes to squaring the picture. Each step shows the parts going in, the screws and hardware with counts, the tools, and the critical sizes in red; angle checks get a detail bubble. Starts with a parts and hardware inventory, and prints as a booklet.</td></tr>
     <tr><td class="num">2026-12-22</td><td>New Specs sheets for the lumber yard, worked out for each size. <b>S-005 Lumber yard list</b>: sheet goods, solid wood and supplies to buy. <b>S-006 Cutting diagrams</b>: each sheet nested to scale, with the rip cuts for the yard to make. <b>S-007 Wood choices</b>: walnut, white oak, maple or all Baltic birch, with rough sheet costs and the all-birch layouts. The checker confirms every cut-list part is on a sheet exactly as often as needed, with no overlaps. Link straight to a sheet with <code>#sh-S-005</code>.</td></tr>
     <tr><td class="num">2026-12-21</td><td>Tabs reordered: Specs first, Gallery second, then Overview and the rest. The site opens on the Specs sheets.</td></tr>
@@ -1051,6 +1052,19 @@ const IN = (v, den) => fr(v, den) + '"';
 const dm = (v, den) => `<span class="num">${IN(v, den)}</span> <span class="dec">${f3(v)}</span>`;
 const cr = v => `<span class="num crit">${IN(v, 32)}</span> <span class="dec">${f3(v)}</span>`;
 const tbl = (head, rows) => `<div class="tw"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+// Inside sizes, every one from inside face to inside face, so no wall thickness is needed to use them
+function insideTbl(d){
+  const F = d.fab, fi = d.foldInt, ci = d.crossInt, st = d.step, rs = F.riser, gl = F.glass.nominal, g0 = st ? rs.x[1] : 0;
+  const mu = t => ` <span style="font-weight:400;color:#5a6470">${t}</span>`, glass = `glass ${IN(gl[1])} × ${IN(gl[0])} × 1/4"${mu('1/16" gap all round')}`;
+  const rows = st ? [
+    ['Shelf section (over the projector)', IN(ci), IN(rs.x[0]) + mu('W1 to riser W5'), IN(F.shelf.under) + mu('inside floor to underside of shelf')],
+    ['Glass section', IN(ci), IN(fi - g0) + mu('riser W5 to W2'), IN(F.hg) + mu('inside floor to underside of glass')],
+    ['Glass opening', IN(ci), IN(fi - g0), glass],
+    ['Whole box at the floor', IN(ci), IN(fi) + mu('W1 to W2, open under the riser'), '']]
+  : [['Box', IN(ci), IN(fi) + mu('W1 to W2'), IN(F.hg) + mu('inside floor to underside of glass')],
+     ['Glass opening', IN(ci), IN(fi), glass]];
+  return `<div class="tw ins"><table><thead><tr><th>Inside sizes, inside face to inside face</th><th>W3 to W4</th><th>W1 to W2 direction</th><th>Height</th></tr></thead><tbody>${rows.map(r => `<tr><th>${r[0]}</th>${r.slice(1).map(c => `<td><b>${c}</b></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
 const kv = rows => `<div class="tw"><table><tbody>${rows.map(r => `<tr><th style="width:34%">${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>`;
 const HTX = d => `${d.L} × ${d.Wd} × ${hIn(d.Ht)} in`;
 const isDir = d => d.kind === 'direct';
@@ -1288,7 +1302,7 @@ function dimL(a, b, off, label, o = {}){
   const A = [a[0] + nx * off, a[1] + ny * off], B = [b[0] + nx * off, b[1] + ny * off], st = `stroke="${col}" stroke-width=".8"`;
   const tk = p => ln([p[0] - 4 * (ux + nx) / 1.414, p[1] - 4 * (uy + ny) / 1.414], [p[0] + 4 * (ux + nx) / 1.414, p[1] + 4 * (uy + ny) / 1.414], `stroke="${col}" stroke-width="1.4"`);
   let ang = Math.atan2(uy, ux) * 180 / Math.PI; if (ang > 90.01) ang -= 180; if (ang <= -90.01) ang += 180;
-  const r = ang * Math.PI / 180, up = [Math.sin(r), -Math.cos(r)], m = [(A[0] + B[0]) / 2 + up[0] * 4, (A[1] + B[1]) / 2 + up[1] * 4];
+  const r = ang * Math.PI / 180, up = [Math.sin(r), -Math.cos(r)], tt = o.t == null ? .5 : o.t, m = [A[0] + (B[0] - A[0]) * tt + up[0] * 4, A[1] + (B[1] - A[1]) * tt + up[1] * 4];
   const rd = [Math.cos(r), Math.sin(r)], ahead = (ux * rd[0] + uy * rd[1]) > 0 ? B : A;
   const short = o.out === true || (o.out !== false && L < 7 * String(label).replace(/<[^>]+>/g, '').length + 12);
   const tp = short ? [ahead[0] + rd[0] * 6 + up[0] * 4, ahead[1] + rd[1] * 6 + up[1] * 4] : m;
@@ -1303,7 +1317,7 @@ const H_ = p => [p[0], p[1] - 1];   // room Z -> h
 // ---- A-101 plan, glass removed ----
 function sheetPlan(d){
   const F = d.fab, wide = d.layout === 'width', fi = d.foldInt, ci = d.crossInt, yc = d.yc, Wsz = 1000;
-  const s = Math.min((Wsz - 360) / d.L, 470 / d.Wd), oxo = (Wsz - s * d.L) / 2 + 10, oyo = 150, ox = oxo + 0.75 * s, oy = oyo + 0.75 * s;
+  const s = Math.min((Wsz - 360) / d.L, 470 / d.Wd), oxo = (Wsz - s * d.L) / 2 + 10, oyo = wide ? 64 : 150, ox = oxo + 0.75 * s, oy = oyo + 0.75 * s;
   const P = (x, y) => wide ? [ox + s * y, oy + s * x] : [ox + s * x, oy + s * y];
   const R = (x0, x1, y0, y1) => [P(x0, y0), P(x1, y0), P(x1, y1), P(x0, y1)];
   let b = '';
@@ -1345,7 +1359,7 @@ function sheetPlan(d){
   F.intakes.forEach(f => b += pg(R(fi, fi + .75, f.y - 2.25, f.y + 2.25), `fill="#fff" stroke="${K.ink}" stroke-width="1"`));
   b += pg(R(F.grommet.x - 1, F.grommet.x + 1, ci, ci + .75), `fill="#fff" stroke="${K.ink}" stroke-width="1"`);
   // section line A-A along the fold at y = yc
-  const a0 = P(-2.4, yc), a1 = P(fi + .75 + 96 / s, yc);
+  const a0 = P(-2.4, yc), a1 = P(fi + .75 + 118 / s, yc);
   b += ln(a0, a1, `stroke="${K.ink}" stroke-width="1" stroke-dasharray="18 4 4 4"`) + tag(a0, 'A') + tag(a1, 'A');
   // labels
   const mid = (x, y) => P(x, y);
@@ -1355,9 +1369,9 @@ function sheetPlan(d){
     b += tx(P((k.mirror_low[0] + k.mirror_high[0]) / 2, yc + (wide ? 0 : -d.mW / 2 + 1.4)), 'M1 deck + mirror', `text-anchor="middle" font-weight="600" fill="${K.mir}"`);
   }
   if (st) b += lbl(P((rs.x[0] + rs.x[1]) / 2, ci * .9), P(rs.x[1] + 2.5, ci + 2.2), 'W5 riser (H1 shelf removed)', 'font-size="11"');
-  b += tx(wide ? P(d.win.x1 + .9, d.win.y0 + .3) : P(d.win.x1 - .3, d.win.y1 + .95), 'picture window on the glass', `text-anchor="${wide ? 'start' : 'end'}" fill="${K.dim}" font-size="11"`);
-  const wl = wallSet(d), wpos = {W1: P(-.75, ci * .82), W2: P(fi + .75, ci * .82), W3: P(fi * .55, -.75), W4: P(fi * .55, ci + .75)};
-  Object.entries(wpos).forEach(([m, p]) => { const q = wide ? (m === 'W1' ? [p[0] + 60, p[1] - 22] : m === 'W2' ? [p[0] + 60, p[1] + 26] : m === 'W3' ? [p[0] - 30, p[1] - 40] : [p[0] + 30, p[1] - 40]) : (m === 'W1' ? [p[0] - 30, p[1] - 70] : m === 'W2' ? [p[0] + 30, p[1] - 70] : m === 'W3' ? [p[0] + 70, p[1] - 24] : [p[0] + 70, p[1] + 26]); const nm = wl.find(w => w.mark === m).name; b += lbl(p, q, `${m} ${nm[0].toLowerCase() + nm.slice(1)}`, 'font-size="11"'); });
+  b += tx(wide ? P(d.win.x1 - .45, d.win.y0 + .3) : P(d.win.x1 - .3, d.win.y1 + .95), 'picture window on the glass', `text-anchor="${wide ? 'start' : 'end'}" fill="${K.dim}" font-size="11"`);
+  const wl = wallSet(d), wpos = {W1: P(-.75, ci * .82), W2: P(fi + .75, ci * .82), W3: wide ? P(fi - .6, -.4) : P(fi * .55, -.75), W4: P(fi * .55, ci + .75)};
+  Object.entries(wpos).forEach(([m, p]) => { const q = wide ? (m === 'W1' ? [p[0] + 60, p[1] - 22] : m === 'W2' ? [p[0] + 60, p[1] + 26] : m === 'W3' ? [p[0] - 34, P(fi + .75, 0)[1] + 34] : [p[0] + 30, p[1] - 40]) : (m === 'W1' ? [p[0] - 30, p[1] - 70] : m === 'W2' ? [p[0] + 30, p[1] - 70] : m === 'W3' ? [p[0] + 70, p[1] - 24] : [p[0] + 70, p[1] + 26]); const nm = wl.find(w => w.mark === m).name; b += lbl(p, q, `${m} ${nm[0].toLowerCase() + nm.slice(1)}`, 'font-size="11"'); });
   // datums
   const flag = (p, q, t) => ln(p, q, `stroke="${K.crit}" stroke-width="1"`) + `<rect x="${F1(q[0] - 9)}" y="${F1(q[1] - 9)}" width="18" height="18" fill="#fff" stroke="${K.crit}"/>` + tx([q[0], q[1] + 4.5], t, `text-anchor="middle" font-weight="700" fill="${K.crit}"`);
   const pA = P(0, ci * .3), pB = P(fi * .3, 0);
@@ -1367,20 +1381,23 @@ function sheetPlan(d){
   const dY = (ya, yb, k_, t, o) => { const p = P(fi + .75, ya), q = P(fi + .75, yb); return dimL(p, q, (wide ? 1 : -1) * k_, t, o); };
   const xd = (dir ? [[sd.board.x[1], 'S2 face'], [sd.rails.x[1], 'S1 end']] : [[c.gusset.x0, 'R3'], [c.gusset.x1, 'R3'], [k.rib.x0, 'M2'], [k.rib.x1, 'M2']]).concat(st ? [[rs.x[0], 'W5']] : []).sort((p, q) => p[0] - q[0]);
   xd.forEach(([x, m], i) => b += dX(0, x, 22 + 18 * i, `${IN(x, 32)} ${m}`, {crit: true}));
-  b += dX(-0.75, fi + 0.75, 22 + 18 * xd.length + 8, IN(d.foldOut));
-  b += dY(0, yc, 26, `${IN(yc)} ℄`) + dY(-0.75, ci + 0.75, 70, IN(d.crossOut));
+  // inside sizes, wall face to wall face
+  b += dX(0, fi, 22 + 18 * xd.length, `${IN(fi)} inside`, {crit: true});
+  if (st) b += dX(rs.x[1], fi, 22, `${IN(fi - rs.x[1])} glass opening`, {crit: true, t: .56});
+  b += dX(-0.75, fi + 0.75, 22 + 18 * xd.length + 26, `${IN(d.foldOut)} outside`);
+  b += dY(0, yc, 26, `${IN(yc)} ℄`) + dY(0, ci, 70, `${IN(ci)} inside`, {crit: true, t: .25}) + dY(-0.75, ci + 0.75, 92, `${IN(d.crossOut)} outside`, {t: .25});
   b += dir ? dY(sd.rails.y[0], sd.rails.y[1], 48, `${IN(sd.rails.y[1] - sd.rails.y[0])} S1 ℄–℄`) : dY(yc - 3, yc + 3, 48, '6" R3 ℄–℄');
-  const H = oyo + s * Wd + 150;
+  const H = oyo + s * Wd + 186;
   b += tx([20, H - 34], dir ? 'x from datum A, y from datum B (red flags). S1 = rails, S2 = back board, S3 = stops. Section A–A: sheet A-301.' : `x from datum A, y from datum B (red flags). R3 = cradle gussets, M2 = deck ribs (hidden).${st ? ' W5 = riser; shelf H1 not shown.' : ''} Section A–A: sheet A-301.`, `fill="${K.thin}" font-size="11"`);
-  b += tx([20, H - 16], `Dash-dot: projector (owner-supplied) and the picture window on the glass. Fans on W1, intakes on W2, grommet on W4.`, `fill="${K.thin}" font-size="11"`);
-  return `<h4>Plan, glass removed</h4>${svgWrap('p101', Wsz, H, b)}${tblock(d, 'A-101', 'Plan', 'To fit · work to dimensions')}`;
+  b += tx([20, H - 16], `Dash-dot: projector (owner-supplied) and the picture window on the glass (${IN(d.win.W, 16)} × ${IN(d.win.H, 16)}). Fans on W1, intakes on W2, grommet on W4.`, `fill="${K.thin}" font-size="11"`);
+  return `<h4>Plan, glass removed</h4>${insideTbl(d)}${svgWrap('p101', Wsz, H, b)}${tblock(d, 'A-101', 'Plan', 'To fit · work to dimensions')}`;
 }
 
 // ---- A-301 section A-A along the fold, at y = centre line ----
 const bal = (p, q, m) => ln(p, q, `stroke="${K.thin}" stroke-width=".7"`) + `<circle cx="${F1(p[0])}" cy="${F1(p[1])}" r="1.8" fill="${K.thin}"/>` + tag(q, m);
 function sheetSection(d){
   const F = d.fab, fi = d.foldInt, Wsz = 1000, HG = F.hg, WT = F.wall_h - 0.75, W1T = F.walls.h.W1 - 0.75, dir = isDir(d), st = d.step, rs = F.riser, sh = F.shelf;
-  const s = Math.min(26, (Wsz - 300) / (fi + 3), 640 / (WT + 4)), ox = 190, oy = 80 + (WT + 1) * s;
+  const s = Math.min(26, (Wsz - 300) / (fi + 3), 640 / (WT + 4)), ox = 190, oy = 104 + (WT + 1) * s;
   const Q = (x, h) => [ox + s * x, oy - s * h], R = (x0, x1, h0, h1) => [Q(x0, h0), Q(x1, h0), Q(x1, h1), Q(x0, h1)];
   const c = F.cradle, k = F.deck, a = F.access, cl = F.cleats, sd = F.stand;
   let b = ln(Q(-3.2, -1), Q(fi + 3, -1), `stroke="${K.ink}" stroke-width="1.2"`) + tx(Q(fi + .9, -1.55), 'room floor', `font-size="10" fill="${K.thin}"`);
@@ -1452,13 +1469,13 @@ function sheetSection(d){
   if (st) b += dimL(Q(0, 0), Q(0, sh.under), 22, `${IN(sh.under)} inside, floor to shelf`);
   const xs = (dir ? [[lens[0], 'lens axis']] : [[H_(d.axis)[0], 'mirror axis point']]).concat(st ? [[rs.x[0], 'W5 riser']] : [], [[d.win.x0, 'window'], [d.win.x1, 'window']]);
   xs.forEach(([x, m], i) => b += dimL(Q(0, WT), Q(x, WT), -(26 + 18 * i), `${IN(x, m === 'W5 riser' ? 32 : 16)} ${m}`, {crit: m === 'W5 riser'}));
+  b += dimL(Q(gx0, WT), Q(fi, WT), -(26 + 18 * xs.length), `${IN(fi - gx0)} glass opening`, {crit: true});
   b += tx([Q(0, WT)[0] - 10, Q(0, WT)[1] - 30 - 18 * (xs.length - 1)], 'A', `font-weight="700" fill="${K.crit}" text-anchor="middle"`) + tx([Q(0, 0)[0] + 5, Q(0, 0)[1] - 5], 'C', `font-weight="700" fill="${K.crit}"`);
-  const H = oy + 2.9 * s + 70;
-  b += tx([20, H - 48], `Inside the box: ${IN(fi)} × ${IN(d.crossInt)} wall to wall. Inside floor (datum C) to the underside of the glass: ${IN(HG)}${st ? `; to the underside of the shelf: ${IN(sh.under)}` : ''}.`, `fill="${K.ink}" font-size="11.5" font-weight="600"`);
+  const H = oy + 2.9 * s + 52;
   b += tx([20, H - 30], `Section at y = ${IN(d.yc)} (centre line). Hatched = cut; ${dir ? 'S1 and S3 lie beyond the cut' : 'R3 lies beyond the cut'}. Blue: beam and lens axis. Dash-dot: projector. Dashed: fan, intake${st ? ', end-wall step' : ''}.`, `fill="${K.thin}" font-size="11"`);
   b += tx([20, H - 12], dir ? 'B1 bottom · W1 projector-side wall · W2 far wall · P1 access panel · C glass cleat · S1 rail · S2 back board · S3 stop'
     : `B1 bottom · W1 projector-side wall · W2 far wall${st ? ' · W5 riser · H1 shelf' : ''} · P1 access panel · C glass cleat · R1 cradle plate · R2 lip · R3 gusset · M1 mirror deck · M2 rib`, `fill="${K.thin}" font-size="11"`);
-  return `<h4>Section A–A ${dir ? 'across the table' : 'along the fold'}</h4>${svgWrap('s301', Wsz, H, b)}${tblock(d, 'A-301', 'Section A–A', 'To fit · work to dimensions')}`;
+  return `<h4>Section A–A ${dir ? 'across the table' : 'along the fold'}</h4>${insideTbl(d)}${svgWrap('s301', Wsz, H, b)}${tblock(d, 'A-301', 'Section A–A', 'To fit · work to dimensions')}`;
 }
 
 // ---- A-201 wall elevations, seen from outside ----
